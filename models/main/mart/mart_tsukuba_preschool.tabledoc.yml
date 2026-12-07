@@ -11,21 +11,21 @@ topics:
   - 認定こども園
   - つくば市
 sources:
-  - id: o019_001
-    url: https://t1070170.dupf.jp/ckan/dataset/o019_001
-  - id: l012_001
-    url: https://t1070170.dupf.jp/ckan/dataset/l012_001
-  - id: sirituyoutien
-    url: https://t1070170.dupf.jp/ckan/dataset/sirituyoutien
-  - id: o014_001
-    url: https://t1070170.dupf.jp/ckan/dataset/o014_001
+  - id: "1005842"
+    url: https://www.city.tsukuba.lg.jp/kosodate/kosodate/hoikujo/1005842.html
+  - id: "1005665"
+    url: https://www.city.tsukuba.lg.jp/shisetsu/gakko/1005665.html
+  - id: "1012715"
+    url: https://www.city.tsukuba.lg.jp/1005656/1012715.html
+  - id: "1001133"
+    url: https://www.city.tsukuba.lg.jp/kosodate/kosodate/shien/1001133.html
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
   - name: source_dataset
     title: 元の一覧
-    description: CKAN のデータセット ID（o019_001=認可保育所等一覧、l012_001=私立幼稚園・認定こども園一覧、sirituyoutien=市立幼稚園一覧、o014_001=地域子育て支援拠点）
+    description: 市の HP のページ ID（1005842=認可保育所等一覧、1005665=私立幼稚園・認定こども園一覧、1012715=市立学校の一覧の幼稚園のシート、1001133=地域子育て支援拠点）
   - name: name
     title: 名称
   - name: name_kana

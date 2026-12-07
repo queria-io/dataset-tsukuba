@@ -1,6 +1,6 @@
 {# 自治体標準オープンデータセット「介護サービス事業所一覧」（データ項目定義書 A の 09）の定義書どおりの
    列名・並びで出す。Queria からこのまま CSV / Excel でダウンロードすれば納品物になる。
-   市の一覧に無い項目（カナ・英字・緯度経度・法人番号・利用可能曜日など）は空欄。実施サービスは市の一覧のサービス種類の書き方のまま #}
+   市の一覧に無い項目（カナ・英字・法人番号・利用可能曜日など）は空欄。実施サービスは市の一覧のサービス種類の書き方のまま #}
 SELECT
     local_government_code                                  AS "全国地方公共団体コード",
     facility_id                                        AS "ID",
@@ -17,8 +17,8 @@ SELECT
     CAST(NULL AS VARCHAR)                              AS "所在地_町字",
     CAST(NULL AS VARCHAR)                              AS "所在地_番地以下",
     CAST(NULL AS VARCHAR)                              AS "建物名等(方書)",
-    CAST(NULL AS VARCHAR)                              AS "緯度",
-    CAST(NULL AS VARCHAR)                              AS "経度",
+    {{ tsukuba_ods_coordinate("latitude") }} AS "緯度",
+    {{ tsukuba_ods_coordinate("longitude") }} AS "経度",
     CAST(NULL AS VARCHAR)                              AS "高度の種別",
     CAST(NULL AS VARCHAR)                              AS "高度の値",
     phone_number                                       AS "電話番号",

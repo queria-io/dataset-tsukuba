@@ -1,7 +1,9 @@
 """つくば市オープンデータのデータパイプライン。
 
-1. population: 地域・年齢別人口を CKAN から取得
-2. ods:        自治体標準オープンデータセットの各一覧を CKAN から取得
+1. population: 地域・年齢別人口を取得
+2. ods:        自治体標準オープンデータセットの各一覧を取得
+
+どちらも市の HP（main・ods）と CKAN（ckan のアーカイブ）の両方から取る。
 3. dbt:        ビルド
 
 取得を毎回やり直すので、上流に新しい時点が増えれば次のビルドで自動的に入る。
@@ -38,19 +40,21 @@ def dbt_build():
 
 
 def main():
-    logger.info("1/3: population (地域・年齢別人口)")
-    download_population("data/population")
+    # main・ods は市の HP から、ckan（アーカイブ）は CKAN から取る
+    for source, root in (("hp", "data"), ("ckan", "data/ckan")):
+        logger.info("1/3: population (地域・年齢別人口, %s)", source)
+        download_population(source, f"{root}/population")
 
-    logger.info("2/3: ods (自治体標準オープンデータセットの各一覧)")
-    download_public_wireless_lan("data/public_wireless_lan")
-    download_fire_hydrant("data/fire_hydrant")
-    download_polling_place("data/polling_place", "data/polling_place.csv")
-    download_care_service("data/xlsx", "data/care_service.csv")
-    download_preschool("data/preschool")
-    download_educational_institution("data/xlsx", "data/educational_institution.csv")
-    download_bicycle_parking("data/xlsx", "data/bicycle_parking.csv")
-    download_parking("data/xlsx", "data/parking.csv")
-    download_open_data_list("data/open_data_list")
+        logger.info("2/3: ods (自治体標準オープンデータセットの各一覧, %s)", source)
+        download_public_wireless_lan(source, f"{root}/public_wireless_lan")
+        download_fire_hydrant(source, f"{root}/fire_hydrant")
+        download_polling_place(source, f"{root}/polling_place", f"{root}/polling_place.csv")
+        download_care_service(source, f"{root}/xlsx", f"{root}/care_service.csv")
+        download_preschool(source, f"{root}/preschool")
+        download_educational_institution(source, f"{root}/xlsx", f"{root}/educational_institution.csv")
+        download_bicycle_parking(source, f"{root}/xlsx", f"{root}/bicycle_parking.csv")
+        download_parking(source, f"{root}/xlsx", f"{root}/parking.csv")
+        download_open_data_list(source, f"{root}/open_data_list")
 
     logger.info("3/3: dbt build")
     dbt_build()

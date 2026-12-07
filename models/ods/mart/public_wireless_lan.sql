@@ -1,6 +1,6 @@
 {# 自治体標準オープンデータセット「公衆無線LANアクセスポイント一覧」の定義書どおりの列名・並びで出す。
    Queria からこのまま CSV / Excel でダウンロードすれば納品物になる。
-   市の CSV に無い項目（法人番号・町字・緯度経度・連絡先メールなど）は空欄。
+   市の CSV に無い項目（法人番号・町字・連絡先メールなど）は空欄。
    所在地の市区町村コードは、市区町村名がつくば市の行にだけ入れる #}
 SELECT
     local_government_code                                 AS "全国地方公共団体コード",
@@ -19,8 +19,8 @@ SELECT
     CAST(NULL AS VARCHAR)                             AS "所在地_町字",
     CAST(NULL AS VARCHAR)                             AS "所在地_番地以下",
     building_name                                     AS "建物名等(方書)",
-    CAST(NULL AS VARCHAR)                             AS "緯度",
-    CAST(NULL AS VARCHAR)                             AS "経度",
+    {{ tsukuba_ods_coordinate("latitude") }} AS "緯度",
+    {{ tsukuba_ods_coordinate("longitude") }} AS "経度",
     installer                                         AS "設置者",
     phone_number                                      AS "電話番号",
     phone_ext                                         AS "内線番号",

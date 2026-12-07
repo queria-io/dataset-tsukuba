@@ -4,7 +4,7 @@ description: |-
   つくば市の介護保険事業所一覧です。1 行が事業所とサービスの組で、事業所名・サービス種類・所在地・介護保険事業所番号などを持ちます。
 
   - 同じ事業所が複数のサービスを持つと複数行に現れます
-  - 緯度経度はありません
+  - 緯度経度は市の一覧に無いので、所在地から Queria の geocoder で求めた
 topics:
   - 介護
   - 介護保険
@@ -12,8 +12,8 @@ topics:
   - 福祉
   - つくば市
 sources:
-  - id: o009_001
-    url: https://t1070170.dupf.jp/ckan/dataset/o009_001
+  - id: "1001267"
+    url: https://www.city.tsukuba.lg.jp/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード
@@ -61,4 +61,14 @@ columns:
     title: 指定年月日
   - name: deemed_category
     title: みなし区分
+    dimension: categorical
+  - name: latitude
+    title: 緯度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: longitude
+    title: 経度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: geocoding_level
+    title: 緯度経度の細かさ
+    description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
     dimension: categorical

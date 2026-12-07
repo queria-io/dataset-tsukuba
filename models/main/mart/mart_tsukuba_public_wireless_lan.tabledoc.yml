@@ -4,14 +4,14 @@ description: |-
   つくば市の公衆無線LANアクセスポイント一覧です。1 行が設置場所と SSID の組です。
 
   - 同じ施設に SSID が複数あると複数行に現れます
-  - 緯度経度はありません
+  - 緯度経度は市の一覧に無いので、所在地から Queria の geocoder で求めた
 topics:
   - 公衆無線LAN
   - Wi-Fi
   - つくば市
 sources:
-  - id: k006_001
-    url: https://t1070170.dupf.jp/ckan/dataset/k006_001
+  - id: "1006152"
+    url: https://www.city.tsukuba.lg.jp/shisei/sns/1006152.html
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード
@@ -49,3 +49,13 @@ columns:
     title: URL
   - name: notes
     title: 備考
+  - name: latitude
+    title: 緯度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: longitude
+    title: 経度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: geocoding_level
+    title: 緯度経度の細かさ
+    description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
+    dimension: categorical

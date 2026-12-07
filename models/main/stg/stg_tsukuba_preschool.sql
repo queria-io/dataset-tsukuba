@@ -2,13 +2,14 @@
    - 私立幼稚園・認定こども園一覧の認定こども園は、認可保育所等一覧にも同じ名称・住所で載っているので、
      認可保育所等一覧の行を残す（列が多い）
    - 地域子育て支援拠点の一覧に同居している出張子育て広場は、交流センターなどで開く催しで施設ではないので除く
-   - 市立幼稚園一覧は種別と区分の列を持たないので、一覧の名前から 幼稚園 / 公立 を入れる #}
+   - 市立幼稚園は HP に単独の一覧が無いので、市立学校の一覧の幼稚園のシートから取り、幼稚園 / 公立 を入れる。
+     緯度経度は所在地から geocoder で求めたもの。市の代表点にしかならなかった園も残す #}
 WITH nursery AS (
     SELECT * FROM {{ ref('raw_tsukuba_nursery') }}
 ),
 unioned AS (
     SELECT
-        'o019_001'                                    AS source_dataset,
+        '1005842'                                    AS source_dataset,
         "区分"                                        AS ownership,
         "種別"                                        AS facility_type,
         "名称"                                        AS name,
@@ -41,7 +42,7 @@ unioned AS (
     UNION ALL
 
     SELECT
-        'l012_001', "区分", "種別", "名称", NULL, "住所", NULL,
+        '1005665', "区分", "種別", "名称", NULL, "住所", NULL,
         "緯度（世界測地系）", "経度（世界測地系）", NULL, NULL,
         NULLIF("電話番号", ''), NULLIF("FAX番号", ''), NULL, NULLIF("対象児", ''), NULLIF("バス", ''),
         NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
@@ -54,7 +55,7 @@ unioned AS (
     UNION ALL
 
     SELECT
-        'o014_001', NULL, "種別", "名称", NULL, "住所", NULLIF("方書", ''),
+        '1001133', NULL, "種別", "名称", NULL, "住所", NULLIF("方書", ''),
         "緯度", "経度", NULL, NULL,
         NULLIF("電話", ''), NULL, NULL, NULL, NULL,
         NULLIF("実施日", ''),
@@ -72,13 +73,14 @@ unioned AS (
     UNION ALL
 
     SELECT
-        'sirituyoutien', '公立', '幼稚園', "幼稚園名", NULL, "所在地", NULL,
-        TRIM("JGD2011_10進_Y"), TRIM("JGD2011_10進_X"), NULL, NULL,
-        NULLIF("電話番号", ''), NULL, NULL, NULL, NULL,
+        '1012715', '公立', '幼稚園', s.name, NULL, s.full_address, NULL,
+        CAST(g.latitude AS VARCHAR), CAST(g.longitude AS VARCHAR), NULL, NULL,
+        s.phone_number, NULL, NULL, NULL, NULL,
         NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-        NULLIF("通園区域", ''), NULL, NULL, NULL, NULL
-    FROM {{ ref('raw_tsukuba_public_kindergarten') }}
-    WHERE NULLIF("幼稚園名", '') IS NOT NULL
+        s.school_district, NULL, NULL, NULL, NULL
+    FROM {{ ref('stg_tsukuba_educational_institution') }} AS s
+    LEFT JOIN {{ ref('stg_tsukuba_geocode') }} AS g ON g.address = s.full_address
+    WHERE s.school_type = 'A1'
 )
 SELECT
     '082201'                                          AS local_government_code,

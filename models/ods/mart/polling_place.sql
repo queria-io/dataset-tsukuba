@@ -1,6 +1,6 @@
 {# 自治体標準オープンデータセット「投票所一覧」（データ項目定義書 C の 27）の定義書どおりの
    列名・並びで出す。Queria からこのまま CSV / Excel でダウンロードすれば納品物になる。
-   ID には投票区番号を使う。市の一覧に無い項目（カナ・英字・緯度経度・連絡先など）は空欄。
+   ID には投票区番号を使う。市の一覧に無い項目（カナ・英字・連絡先など）は空欄。
    対象地区は定義書に列が無いので出さない #}
 SELECT
     local_government_code                                 AS "全国地方公共団体コード",
@@ -19,8 +19,8 @@ SELECT
     CAST(NULL AS VARCHAR)                             AS "町字",
     CAST(NULL AS VARCHAR)                             AS "番地以下",
     CAST(NULL AS VARCHAR)                             AS "建物名等_方書",
-    CAST(NULL AS VARCHAR)                             AS "緯度",
-    CAST(NULL AS VARCHAR)                             AS "経度",
+    {{ tsukuba_ods_coordinate("latitude") }} AS "緯度",
+    {{ tsukuba_ods_coordinate("longitude") }} AS "経度",
     CAST(NULL AS VARCHAR)                             AS "座標参照系",
     CAST(NULL AS VARCHAR)                             AS "座標参照系コード",
     CAST(NULL AS VARCHAR)                             AS "連絡先名称",

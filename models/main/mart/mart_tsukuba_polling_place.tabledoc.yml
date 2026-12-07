@@ -1,13 +1,13 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: つくば市 投票所
-description: つくば市が公開する投票所一覧。1行が1投票区の投票所で、投票区名・投票所の名称と所在地・対象となる地区を持つ。期日前投票所は含まない。元データに緯度経度は無い。
+description: つくば市が公開する投票所一覧。1行が1投票区の投票所で、投票区名・投票所の名称と所在地・対象となる地区を持つ。期日前投票所は含まない。元データに緯度経度は無く、所在地から Queria の geocoder で求めた緯度経度を持つ。
 topics:
   - 選挙
   - 投票所
   - つくば市
 sources:
-  - id: m027_001
-    url: https://t1070170.dupf.jp/ckan/dataset/m027_001
+  - id: "1002455"
+    url: https://www.city.tsukuba.lg.jp/shisei/senkyo/1002455.html
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード
@@ -36,3 +36,13 @@ columns:
   - name: region
     title: 地区
     description: 元データのシート名（筑波地区・大穂地区など）
+  - name: latitude
+    title: 緯度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: longitude
+    title: 経度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: geocoding_level
+    title: 緯度経度の細かさ
+    description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
+    dimension: categorical

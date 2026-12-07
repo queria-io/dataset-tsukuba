@@ -1,13 +1,13 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: つくば市 駅前広場駐車場
-description: つくば市が公開する駅前広場駐車場（送迎用の市営駐車場）の一覧。1行が1駐車場で、最寄りの TX 駅・所在地・利用時間・駐車できる車両・料金・台数を持つ。元データに緯度経度は無い。
+description: つくば市が公開する駅前広場駐車場（送迎用の市営駐車場）の一覧。1行が1駐車場で、最寄りの TX 駅・所在地・利用時間・駐車できる車両・料金・台数を持つ。元データに緯度経度は無く、所在地から Queria の geocoder で求めた緯度経度を持つ。
 topics:
   - 駐車場
   - つくばエクスプレス
   - つくば市
 sources:
-  - id: j009_001
-    url: https://t1070170.dupf.jp/ckan/dataset/j009_001
+  - id: "1001469"
+    url: https://www.city.tsukuba.lg.jp/kurashi/kotsu/1017010/1001469.html
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード
@@ -40,3 +40,13 @@ columns:
     description: 車種を分けない合計
   - name: notes
     title: 備考
+  - name: latitude
+    title: 緯度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: longitude
+    title: 経度
+    description: 市の一覧には無い。所在地から Queria の geocoder（https://geocoder.queria.io）で求めた
+  - name: geocoding_level
+    title: 緯度経度の細かさ
+    description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
+    dimension: categorical
