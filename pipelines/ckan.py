@@ -15,6 +15,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
+from pipelines import source_file
+
 logger = logging.getLogger("pipelines.ckan")
 
 CKAN_BASE = "https://t1070170.dupf.jp/ckan"
@@ -38,6 +40,8 @@ class Resource:
     name: str
     fmt: str
     url: str
+    # 掲載ページの URL。HP のファイルだけが持つ
+    page_url: str = ""
 
 
 def _get(url: str) -> bytes:
@@ -141,11 +145,8 @@ def download(
     同名のリソースが複数のデータセットに現れることがある（つくば市の CKAN には
     同一内容・同一ファイル名の重複登録が実在する）。2件目以降は取得しない。
 
-    既にあるファイルは取り直さない。CI は毎回まっさらな作業ディレクトリで走るので
-    全件が新しく取得され、この分岐が効くのは手元で繰り返し回すときだけ。
-    **手元で上流の差し替えを拾いたいときは `dest` を消してから回す。**
-
-    `normalize_encoding` を立てるとテキストとして UTF-8 に揃える。バイナリには使わない。
+    取得したファイルは pipelines/source_file に記録する（sha256 は上流のままのバイト列で計算する）。
+    `normalize_encoding` を立てると、記録したあとでテキストとして UTF-8 に揃える。バイナリには使わない。
     """
     dest.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
@@ -159,10 +160,9 @@ def download(
 
         path = dest / res.name
         written.append(path)
-        if path.exists():
-            continue
-        raw = _get(res.url)
-        path.write_bytes(to_utf8(raw) if normalize_encoding else raw)
+        source_file.fetch(res.url, path, page_url=res.page_url, user_agent=USER_AGENT)
+        if normalize_encoding:
+            path.write_bytes(to_utf8(path.read_bytes()))
         if len(written) % 20 == 1:
             logger.info("  %d/%d %s", len(written), len(resources), res.name)
         time.sleep(FETCH_INTERVAL_SEC)

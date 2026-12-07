@@ -14,5 +14,6 @@ SELECT
     NULLIF("SSID", '')                               AS ssid,
     NULLIF("提供エリア", '')                         AS coverage_area,
     NULLIF("URL", '')                                AS url,
-    NULLIF("備考", '')                               AS notes
+    NULLIF("備考", '')                               AS notes,
+    filename                                          AS source_path
 FROM {{ ref('raw_tsukuba_public_wireless_lan') }}

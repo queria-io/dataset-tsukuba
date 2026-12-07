@@ -5,5 +5,6 @@ SELECT *
 FROM read_csv(
     'data/preschool/childcare_support.csv',
     header = true,
+    filename = true,
     all_varchar = true
 )

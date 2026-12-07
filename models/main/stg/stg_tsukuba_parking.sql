@@ -11,6 +11,7 @@ SELECT
     NULLIF("駐車可能な車両", '')                     AS vehicles,
     NULLIF("料金", '')                               AS fee_details,
     TRY_CAST("供用台数" AS INTEGER)                   AS capacity,
-    NULLIF("備考", '')                               AS notes
+    NULLIF("備考", '')                               AS notes,
+    filename                                          AS source_path
 FROM {{ ref('raw_tsukuba_parking') }}
 WHERE NULLIF("No", '') IS NOT NULL

@@ -7,5 +7,6 @@ SELECT *
 FROM read_csv(
     'data/bicycle_parking.csv',
     header = true,
+    filename = true,
     all_varchar = true
 )

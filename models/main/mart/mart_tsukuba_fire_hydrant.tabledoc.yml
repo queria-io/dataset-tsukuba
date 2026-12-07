@@ -41,3 +41,6 @@ columns:
     title: 管轄署所
   - name: ownership
     title: 公私別区分
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_file の sha256 に当たります

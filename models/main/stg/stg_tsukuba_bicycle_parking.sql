@@ -47,6 +47,7 @@ grouped AS (
         arg_min("供用台数_一時_自転車", row_no)                       AS capacity_temporary_bicycle,
         arg_min("供用台数_一時_原付", row_no)                         AS capacity_temporary_moped,
         arg_min("供用台数_一時_自動二輪車", row_no)                   AS capacity_temporary_motorcycle,
+        arg_min(filename, row_no)                                     AS source_path,
         min(row_no)                                                   AS first_row
     FROM numbered
     GROUP BY "No"
@@ -90,6 +91,7 @@ SELECT
     {# 料金のどれかに金額があれば有料、金額が無く「無料」だけなら無料 #}
     CASE WHEN {% for f in fees %}{{ f }} LIKE '%円%'{{ ' OR ' if not loop.last }}{% endfor %} THEN '有料'
          WHEN {% for f in fees %}{{ f }} = '無料'{{ ' OR ' if not loop.last }}{% endfor %} THEN '無料'
-    END                                               AS fee_type
+    END                                               AS fee_type,
+    source_path
 FROM counted
 ORDER BY first_row

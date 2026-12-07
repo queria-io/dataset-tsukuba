@@ -6,6 +6,7 @@ SELECT *
 FROM read_csv(
     'data/fire_hydrant/*.csv',
     header = true,
+    filename = true,
     all_varchar = true,
     union_by_name = true
 )

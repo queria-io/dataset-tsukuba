@@ -21,5 +21,6 @@ SELECT
     COALESCE("総合事業" IN ('〇', '○'), false)       AS comprehensive_service,
     NULLIF("圏域", '')                               AS service_area,
     TRY_CAST("指定年月日" AS DATE)                    AS designated_date,
-    NULLIF("みなし区分", '')                         AS deemed_category
+    NULLIF("みなし区分", '')                         AS deemed_category,
+    filename                                          AS source_path
 FROM {{ ref('raw_tsukuba_care_service') }}

@@ -13,6 +13,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
+from pipelines import source_file
 from pipelines.ckan import Resource, download, package_resources
 from pipelines.hp import page_resources
 
@@ -187,6 +188,7 @@ def _polling_place_sections(dest: str, out: str) -> Path:
         writer = csv.writer(f)
         writer.writerow(["地区", "行", *POLLING_PLACE_HEADER])
         writer.writerows(rows)
+    source_file.derive(xlsx, path)
     logger.info("hp polling_place: %d 地区 %d 行", len(regions), len(rows))
     return path
 
@@ -267,8 +269,8 @@ def download_xlsx(
     2 列目「行」にはブックの中での通し番号（1 始まり）を入れる。
     一致したシートが `min_sheets` に届かなければ、上流の様式が変わったとして止める。
 
-    XLSX は `dest` の下の一覧ごとのディレクトリに置く。`download` は既にあるファイルを
-    取り直さないので、別のデータセットに同じ名前の XLSX があると取り違える。
+    XLSX は `dest` の下の一覧ごとのディレクトリに置く。別のデータセットに同じ名前の XLSX があると、
+    source_file の記録で取り違える。
     """
     label = f"{source} {key}"
     found = resources(source, key, "XLSX")
@@ -313,6 +315,7 @@ def download_xlsx(
         writer = csv.writer(f)
         writer.writerow([sheet_column, "行", *columns])
         writer.writerows(rows)
+    source_file.derive(xlsx, path)
     logger.info("%s: %d シート %d 行", label, len(sheets), len(rows))
     return path
 

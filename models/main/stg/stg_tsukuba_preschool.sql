@@ -36,7 +36,8 @@ unioned AS (
         NULLIF("URL", '')                            AS url,
         NULLIF("備考", '')                           AS notes,
         NULLIF("法人番号", '')                       AS legal_entity_number,
-        NULLIF("認可等年月日", '')                   AS authorized_date
+        NULLIF("認可等年月日", '')                   AS authorized_date,
+        filename                                     AS source_path
     FROM nursery
 
     UNION ALL
@@ -46,7 +47,7 @@ unioned AS (
         "緯度（世界測地系）", "経度（世界測地系）", NULL, NULL,
         NULLIF("電話番号", ''), NULLIF("FAX番号", ''), NULL, NULLIF("対象児", ''), NULLIF("バス", ''),
         NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-        NULLIF("ホームページ", ''), NULL, NULL, NULL
+        NULLIF("ホームページ", ''), NULL, NULL, NULL, filename
     FROM {{ ref('raw_tsukuba_private_kindergarten') }} AS k
     WHERE NOT EXISTS (
         SELECT 1 FROM nursery AS n WHERE n."名称" = k."名称" AND n."住所" = k."住所"
@@ -66,7 +67,7 @@ unioned AS (
         CASE WHEN regexp_full_match("実施時間", '\d{1,2}:\d{2}～\d{1,2}:\d{2}')
              THEN lpad(split_part("実施時間", '～', 2), 5, '0') END,
         NULLIF("実施時間", ''),
-        NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL
+        NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, filename
     FROM {{ ref('raw_tsukuba_childcare_support') }}
     WHERE "種別" = '地域子育て支援拠点'
 
@@ -77,7 +78,7 @@ unioned AS (
         CAST(g.latitude AS VARCHAR), CAST(g.longitude AS VARCHAR), NULL, NULL,
         s.phone_number, NULL, NULL, NULL, NULL,
         NULL, NULL, NULL, NULL, NULL, NULL, NULL,
-        s.school_district, NULL, NULL, NULL, NULL
+        s.school_district, NULL, NULL, NULL, NULL, s.source_path
     FROM {{ ref('stg_tsukuba_educational_institution') }} AS s
     LEFT JOIN {{ ref('stg_tsukuba_geocode') }} AS g ON g.address = s.full_address
     WHERE s.school_type = 'A1'
@@ -113,5 +114,6 @@ SELECT
     temporary_care,
     attendance_area,
     url,
-    notes
+    notes,
+    source_path
 FROM unioned

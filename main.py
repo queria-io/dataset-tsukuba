@@ -11,9 +11,11 @@
 """
 
 import logging
+from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
+from pipelines import source_file
 from pipelines.ods import (
     download_bicycle_parking,
     download_care_service,
@@ -55,6 +57,9 @@ def main():
         download_bicycle_parking(source, f"{root}/xlsx", f"{root}/bicycle_parking.csv")
         download_parking(source, f"{root}/xlsx", f"{root}/parking.csv")
         download_open_data_list(source, f"{root}/open_data_list")
+
+        # 取得したファイルの一覧。main の source_file になり、各行の source_sha256 が指す
+        source_file.write(Path(root) / "source_file.parquet")
 
     logger.info("3/3: dbt build")
     dbt_build()

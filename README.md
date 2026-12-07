@@ -24,6 +24,8 @@ ORDER BY population DESC;
 
 [つくば市オープンデータカタログ](https://t1070170.dupf.jp/ckan/)（CKAN）は年 1 回ほどしか更新されないので、CKAN から取った同じ表は `ckan` スキーマにアーカイブとして置いています。新しい時点は `main` と `ods` を使ってください。
 
+取得したファイルは `source_file` に 1 ファイル 1 行で並べ（URL・掲載ページ・SHA-256・ETag・Last-Modified・取得日時）、`main` の各表の行は元のファイルを `source_sha256` で指します。市の HP は更新のたびにファイルを差し替えて前のファイルを消すので、取得したファイルそのものも `https://data.queria.io/datasets/queria/tsukuba/assets/<sha256>` に残しています。
+
 上流は CP932 と UTF-8 が混在しています。読み手が単一の encoding を指定できるよう、取得の時点で UTF-8 に揃えています。
 
 ライセンス: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)

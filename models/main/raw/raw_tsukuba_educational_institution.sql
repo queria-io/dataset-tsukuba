@@ -6,5 +6,6 @@ SELECT *
 FROM read_csv(
     'data/educational_institution.csv',
     header = true,
+    filename = true,
     all_varchar = true
 )

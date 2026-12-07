@@ -37,6 +37,6 @@ def page_resources(page_url: str, fmt: str, pattern: str = "") -> list[Resource]
             continue
         seen.add(url)
         title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(label))).strip()
-        resources.append(Resource(dataset_title=title, name=name, fmt=fmt.upper(), url=url))
+        resources.append(Resource(dataset_title=title, name=name, fmt=fmt.upper(), url=url, page_url=page_url))
     logger.info("hp: %s に %s が %d 件", page_url, fmt.upper(), len(resources))
     return resources

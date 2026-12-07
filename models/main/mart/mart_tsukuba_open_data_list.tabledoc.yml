@@ -42,3 +42,6 @@ columns:
     title: 最終更新日
   - name: notes
     title: 備考
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_file の sha256 に当たります
