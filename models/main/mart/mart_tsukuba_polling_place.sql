@@ -1,1 +1,1 @@
-SELECT * FROM {{ ref('stg_tsukuba_polling_place') }}
+{{ tsukuba_geocoded('stg_tsukuba_polling_place') }}

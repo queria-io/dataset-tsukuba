@@ -71,7 +71,7 @@ ORDER BY population DESC;
 
 ## テーブル: mart_tsukuba_public_wireless_lan / ods.public_wireless_lan
 
-つくば市の公衆無線LANアクセスポイント一覧です（CKAN `k006_001`）。1行が設置場所と SSID の組で、同じ施設に SSID が複数あれば施設は複数行に現れます。元データに緯度経度はありません。
+つくば市の公衆無線LANアクセスポイント一覧です（CKAN `k006_001`）。1行が設置場所と SSID の組で、同じ施設に SSID が複数あれば施設は複数行に現れます。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
 
 - local_government_code: 全国地方公共団体コード
 - facility_id: ID（市が付けた番号）
@@ -100,7 +100,7 @@ ORDER BY population DESC;
 
 ## テーブル: mart_tsukuba_polling_place / ods.polling_place
 
-つくば市の投票所一覧です（CKAN `m027_001`）。地区別に分かれたシートを1つの表にまとめています。期日前投票所と緯度経度は元データにありません。
+つくば市の投票所一覧です（CKAN `m027_001`）。地区別に分かれたシートを1つの表にまとめています。期日前投票所は元データにありません。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
 
 - local_government_code: 全国地方公共団体コード
 - voting_district_number: 投票区番号
@@ -115,7 +115,7 @@ ORDER BY population DESC;
 
 ## テーブル: mart_tsukuba_care_service / ods.care_service
 
-つくば市の介護保険事業所一覧です（CKAN `o009_001`）。1行が事業所とサービスの組です。事業所名・サービス種類・所在地・電話番号・法人名・介護保険事業所番号・定員・指定年月日を持ちます。緯度経度はありません。介護保険事業所番号は、元データで落ちている先頭の 0 を補って 10 桁にしています。
+つくば市の介護保険事業所一覧です（CKAN `o009_001`）。1行が事業所とサービスの組です。事業所名・サービス種類・所在地・電話番号・法人名・介護保険事業所番号・定員・指定年月日を持ちます。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。介護保険事業所番号は、元データで落ちている先頭の 0 を補って 10 桁にしています。
 
 `ods.care_service` は同じ行を、定義書A「介護サービス事業所一覧」の列名・並び（36列）で並べたテーブルです。
 
@@ -130,19 +130,19 @@ ORDER BY population DESC;
 
 ## テーブル: mart_tsukuba_educational_institution / ods.educational_institution
 
-つくば市立の小学校・中学校・義務教育学校・幼稚園の一覧です（CKAN `l010_001`）。学校種・所在地・電話番号・通学区域を持ちます。緯度経度と学校コードはありません。
+つくば市立の小学校・中学校・義務教育学校・幼稚園の一覧です（CKAN `l010_001`）。学校種・所在地・電話番号・通学区域を持ちます。学校コードはありません。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
 
 `ods.educational_institution` は定義書C「教育機関一覧」の列名・並び（23列）で並べたテーブルです。所在地は町字と番地以下に分けています。
 
 ## テーブル: mart_tsukuba_bicycle_parking / ods.bicycle_parking
 
-つくば市の自転車等駐車場の一覧です（CKAN `j008_001`）。工区に分かれた駐輪場は1行にまとめています。最寄りの TX 駅・利用時間・定期と一時の料金と台数を持ちます。緯度経度はありません。
+つくば市の自転車等駐車場の一覧です（CKAN `j008_001`）。工区に分かれた駐輪場は1行にまとめています。最寄りの TX 駅・利用時間・定期と一時の料金と台数を持ちます。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
 
 `ods.bicycle_parking` は定義書C「公営駐輪場一覧」の列名・並び（40列）で並べたテーブルです。料金と利用時間は料金備考・日時備考に文章のまま入れ、最大駐輪台数には全車種の台数の合計を入れています。
 
 ## テーブル: mart_tsukuba_parking / ods.parking
 
-つくば市の駅前広場駐車場（送迎用）の一覧です（CKAN `j009_001`）。緯度経度はありません。
+つくば市の駅前広場駐車場（送迎用）の一覧です（CKAN `j009_001`）。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
 
 `ods.parking` は定義書C「公営駐車場一覧」の列名・並び（43列）で並べたテーブルです。台数は車種ごとに分かれていないので、最大駐車台数の列は空欄です。
 

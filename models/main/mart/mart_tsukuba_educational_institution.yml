@@ -38,3 +38,9 @@ models:
         data_type: VARCHAR
       - name: school_district
         data_type: VARCHAR
+      - name: latitude
+        data_type: DOUBLE
+      - name: longitude
+        data_type: DOUBLE
+      - name: geocoding_level
+        data_type: VARCHAR

@@ -1,1 +1,1 @@
-SELECT * FROM {{ ref('stg_tsukuba_care_service') }}
+{{ tsukuba_geocoded('stg_tsukuba_care_service') }}

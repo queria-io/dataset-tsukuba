@@ -1,1 +1,1 @@
-SELECT * FROM {{ ref('stg_tsukuba_public_wireless_lan') }}
+{{ tsukuba_geocoded('stg_tsukuba_public_wireless_lan') }}
