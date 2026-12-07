@@ -33,6 +33,17 @@ models:
         +materialized: table
     ods:
       +materialized: table
+    # CKAN（つくば市オープンデータカタログ）から取る表のアーカイブ。main・ods は市の HP から取る。
+    # raw・stg は公開しない
+    ckan:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
+      ods:
+        +materialized: table
 
 seeds:
   tsukuba:

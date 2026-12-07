@@ -6,8 +6,8 @@ topics:
   - 投票所
   - つくば市
 sources:
-  - id: m027_001
-    url: https://t1070170.dupf.jp/ckan/dataset/m027_001
+  - id: "1002455"
+    url: https://www.city.tsukuba.lg.jp/shisei/senkyo/1002455.html
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード

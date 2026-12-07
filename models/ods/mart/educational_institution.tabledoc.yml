@@ -14,7 +14,7 @@ topics:
   - 義務教育学校
   - 通学区域
   - つくば市
-sources: [l010_001]
+sources: ["1012715"]
 columns:
   - name: 学校コード
   - name: 学校種

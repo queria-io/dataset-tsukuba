@@ -11,7 +11,7 @@ topics:
   - 駐車場
   - つくばエクスプレス
   - つくば市
-sources: [j009_001]
+sources: ["1001469"]
 columns:
   - name: 全国地方公共団体コード
   - name: ID

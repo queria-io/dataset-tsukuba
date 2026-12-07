@@ -12,7 +12,7 @@ topics:
   - 幼稚園
   - 認定こども園
   - つくば市
-sources: [o019_001, l012_001, sirituyoutien, o014_001]
+sources: ["1005842", "1005665", "1012715", "1001133"]
 columns:
   - name: 全国地方公共団体コード
   - name: ID

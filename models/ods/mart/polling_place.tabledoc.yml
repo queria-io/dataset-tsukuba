@@ -11,7 +11,7 @@ topics:
   - 投票所
   - 選挙
   - つくば市
-sources: [m027_001]
+sources: ["1002455"]
 columns:
   - name: 全国地方公共団体コード
   - name: ID

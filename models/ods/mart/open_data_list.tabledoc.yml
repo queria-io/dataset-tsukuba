@@ -10,7 +10,7 @@ topics:
   - オープンデータ
   - カタログ
   - つくば市
-sources: [m009_001]
+sources: ["1000082"]
 columns:
   - name: データセット_ID
   - name: 全国地方公共団体コード

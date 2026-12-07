@@ -12,7 +12,7 @@ topics:
   - 自転車
   - つくばエクスプレス
   - つくば市
-sources: [j008_001]
+sources: ["1001481"]
 columns:
   - name: 全国地方公共団体コード
   - name: ID

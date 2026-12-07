@@ -1,6 +1,6 @@
 {{ config(materialized='table') }}
 
-{# オープンデータ一覧の CSV（CKAN m009_001）。pipelines/ods.py が UTF-8 に揃えて置く #}
+{# オープンデータ一覧の CSV（市の HP のページ 1000082）。pipelines/ods.py が UTF-8 に揃えて置く #}
 SELECT *
 FROM read_csv(
     'data/open_data_list/*.csv',

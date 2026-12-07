@@ -12,8 +12,8 @@ topics:
   - 福祉
   - つくば市
 sources:
-  - id: o009_001
-    url: https://t1070170.dupf.jp/ckan/dataset/o009_001
+  - id: "1001267"
+    url: https://www.city.tsukuba.lg.jp/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード

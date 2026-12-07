@@ -20,7 +20,9 @@ ORDER BY population DESC;
 
 [つくば市](https://www.city.tsukuba.lg.jp/)が公開しているオープンデータを整備して提供しています。
 
-人口統計と自治体標準オープンデータセットの各一覧は[つくば市オープンデータカタログ](https://t1070170.dupf.jp/ckan/)（CKAN）から、ビルドのたびに取り直します。人口統計は全時点を取ります。上流に新しい時点が増えれば次のビルドで自動的に入るので、モデルを足す作業は要りません。
+人口統計と自治体標準オープンデータセットの各一覧は、[市の HP のオープンデータ](https://www.city.tsukuba.lg.jp/opendata/10060.html)の各ページから、ビルドのたびに取り直します。ファイル名は更新のたびに変わるので、ページを読んでそのときのリンクを拾います。人口統計は全時点を取ります。上流に新しい時点が増えれば次のビルドで自動的に入るので、モデルを足す作業は要りません。
+
+[つくば市オープンデータカタログ](https://t1070170.dupf.jp/ckan/)（CKAN）は年 1 回ほどしか更新されないので、CKAN から取った同じ表は `ckan` スキーマにアーカイブとして置いています。新しい時点は `main` と `ods` を使ってください。
 
 上流は CP932 と UTF-8 が混在しています。読み手が単一の encoding を指定できるよう、取得の時点で UTF-8 に揃えています。
 
@@ -71,7 +73,7 @@ ORDER BY population DESC;
 
 ## テーブル: mart_tsukuba_public_wireless_lan / ods.public_wireless_lan
 
-つくば市の公衆無線LANアクセスポイント一覧です（CKAN `k006_001`）。1行が設置場所と SSID の組で、同じ施設に SSID が複数あれば施設は複数行に現れます。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
+つくば市の公衆無線LANアクセスポイント一覧です（[市の HP](https://www.city.tsukuba.lg.jp/shisei/sns/1006152.html)）。1行が設置場所と SSID の組で、同じ施設に SSID が複数あれば施設は複数行に現れます。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
 
 - local_government_code: 全国地方公共団体コード
 - facility_id: ID（市が付けた番号）
@@ -86,7 +88,7 @@ ORDER BY population DESC;
 
 ## テーブル: mart_tsukuba_fire_hydrant / ods.fire_hydrant
 
-つくば市の消防水利の一覧です（CKAN `n007_001`）。防火水槽と消火栓の CSV 2本を1つの表にまとめ、種別で分けています。住所はありません。
+つくば市の消防水利の一覧です（[市の HP](https://www.city.tsukuba.lg.jp/1005656/1017656.html)）。防火水槽と消火栓の CSV 2本を1つの表にまとめ、種別で分けています。住所はありません。
 
 - local_government_code: 全国地方公共団体コード
 - facility_id: ID（支援系水利番号）
@@ -100,7 +102,7 @@ ORDER BY population DESC;
 
 ## テーブル: mart_tsukuba_polling_place / ods.polling_place
 
-つくば市の投票所一覧です（CKAN `m027_001`）。地区別に分かれたシートを1つの表にまとめています。期日前投票所は元データにありません。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
+つくば市の投票所一覧です（[市の HP](https://www.city.tsukuba.lg.jp/shisei/senkyo/1002455.html)）。地区別に分かれたシートを1つの表にまとめています。期日前投票所は元データにありません。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
 
 - local_government_code: 全国地方公共団体コード
 - voting_district_number: 投票区番号
@@ -115,13 +117,13 @@ ORDER BY population DESC;
 
 ## テーブル: mart_tsukuba_care_service / ods.care_service
 
-つくば市の介護保険事業所一覧です（CKAN `o009_001`）。1行が事業所とサービスの組です。事業所名・サービス種類・所在地・電話番号・法人名・介護保険事業所番号・定員・指定年月日を持ちます。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。介護保険事業所番号は、元データで落ちている先頭の 0 を補って 10 桁にしています。
+つくば市の介護保険事業所一覧です（[市の HP](https://www.city.tsukuba.lg.jp/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html)）。1行が事業所とサービスの組です。事業所名・サービス種類・所在地・電話番号・法人名・介護保険事業所番号・定員・指定年月日を持ちます。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。介護保険事業所番号は、元データで落ちている先頭の 0 を補って 10 桁にしています。
 
 `ods.care_service` は同じ行を、定義書A「介護サービス事業所一覧」の列名・並び（36列）で並べたテーブルです。
 
 ## テーブル: mart_tsukuba_preschool / ods.preschool
 
-つくば市の子育て施設の一覧です。認可保育所等一覧（`o019_001`）・私立幼稚園・認定こども園一覧（`l012_001`）・市立幼稚園一覧（`sirituyoutien`）・地域子育て支援拠点（`o014_001`）を1つにまとめ、元の一覧を `source_dataset` に持ちます。全施設に緯度経度があります。
+つくば市の子育て施設の一覧です。認可保育所等一覧（`1005842`）・私立幼稚園・認定こども園一覧（`1005665`）・市立学校の一覧の幼稚園のシート（`1012715`）・地域子育て支援拠点（`1001133`）を1つにまとめ、元の一覧（市の HP のページ ID）を `source_dataset` に持ちます。全施設に緯度経度があります。市立幼稚園の緯度経度は、所在地から Queria の geocoder で求めたものです。
 
 - 私立幼稚園・認定こども園一覧の認定こども園は認可保育所等一覧と同じ施設なので、認可保育所等一覧の行だけを残しています
 - 地域子育て支援拠点の一覧にある出張子育て広場は、施設ではないので含みません
@@ -130,24 +132,24 @@ ORDER BY population DESC;
 
 ## テーブル: mart_tsukuba_educational_institution / ods.educational_institution
 
-つくば市立の小学校・中学校・義務教育学校・幼稚園の一覧です（CKAN `l010_001`）。学校種・所在地・電話番号・通学区域を持ちます。学校コードはありません。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
+つくば市立の小学校・中学校・義務教育学校・幼稚園の一覧です（[市の HP](https://www.city.tsukuba.lg.jp/1005656/1012715.html)）。学校種・所在地・電話番号・通学区域を持ちます。学校コードはありません。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
 
 `ods.educational_institution` は定義書C「教育機関一覧」の列名・並び（23列）で並べたテーブルです。所在地は町字と番地以下に分けています。
 
 ## テーブル: mart_tsukuba_bicycle_parking / ods.bicycle_parking
 
-つくば市の自転車等駐車場の一覧です（CKAN `j008_001`）。工区に分かれた駐輪場は1行にまとめています。最寄りの TX 駅・利用時間・定期と一時の料金と台数を持ちます。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
+つくば市の自転車等駐車場の一覧です（[市の HP](https://www.city.tsukuba.lg.jp/kurashi/kotsu/jitensha/1001481.html)）。工区に分かれた駐輪場は1行にまとめています。最寄りの TX 駅・利用時間・定期と一時の料金と台数を持ちます。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
 
 `ods.bicycle_parking` は定義書C「公営駐輪場一覧」の列名・並び（40列）で並べたテーブルです。料金と利用時間は料金備考・日時備考に文章のまま入れ、最大駐輪台数には全車種の台数の合計を入れています。
 
 ## テーブル: mart_tsukuba_parking / ods.parking
 
-つくば市の駅前広場駐車場（送迎用）の一覧です（CKAN `j009_001`）。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
+つくば市の駅前広場駐車場（送迎用）の一覧です（[市の HP](https://www.city.tsukuba.lg.jp/kurashi/kotsu/1017010/1001469.html)）。所在地から Queria の geocoder で求めた緯度経度を足しています（`geocoding_level` が `city` の行は所在地を照合できず市の代表点）。
 
 `ods.parking` は定義書C「公営駐車場一覧」の列名・並び（43列）で並べたテーブルです。台数は車種ごとに分かれていないので、最大駐車台数の列は空欄です。
 
 ## テーブル: mart_tsukuba_open_data_list / ods.open_data_list
 
-つくば市のオープンデータ一覧です（CKAN `m009_001`）。データ名称・分類・掲載ページの URL・ライセンス・最終更新日を持ちます。
+つくば市のオープンデータ一覧です（[市の HP](https://www.city.tsukuba.lg.jp/opendata/1000081/1000082.html)）。データ名称・分類・掲載ページの URL・ライセンス・最終更新日を持ちます。
 
 `ods.open_data_list` は定義書A「オープンデータ一覧」の列名・並び（45列）で並べたテーブルです。

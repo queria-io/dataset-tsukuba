@@ -12,8 +12,8 @@ topics:
   - 防災
   - つくば市
 sources:
-  - id: n007_001
-    url: https://t1070170.dupf.jp/ckan/dataset/n007_001
+  - id: "1017656"
+    url: https://www.city.tsukuba.lg.jp/1005656/1017656.html
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード

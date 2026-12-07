@@ -9,8 +9,8 @@ topics:
   - 通学区域
   - つくば市
 sources:
-  - id: l010_001
-    url: https://t1070170.dupf.jp/ckan/dataset/l010_001
+  - id: "1012715"
+    url: https://www.city.tsukuba.lg.jp/1005656/1012715.html
 columns:
   - name: local_government_code
     title: 全国地方公共団体コード
