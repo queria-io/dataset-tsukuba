@@ -44,3 +44,5 @@ models:
         data_type: DOUBLE
       - name: geocoding_level
         data_type: VARCHAR
+      - name: source_sha256
+        data_type: VARCHAR

@@ -22,5 +22,6 @@ SELECT
     NULLIF(regexp_extract(rest, '^([^0-9０-９]+)', 1), '') AS town,
     NULLIF(regexp_replace(rest, '^[^0-9０-９]+', ''), '')  AS street_number,
     NULLIF("電話番号", '')                           AS phone_number,
-    NULLIF("通学区域", '')                           AS school_district
+    NULLIF("通学区域", '')                           AS school_district,
+    filename                                          AS source_path
 FROM source

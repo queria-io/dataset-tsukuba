@@ -59,3 +59,6 @@ columns:
     title: 緯度経度の細かさ
     description: 緯度経度が何の代表点か。parcel は地番、rsdtdsp_blk は住居表示の街区、parcel_parent は親の地番、machiaza・machiaza_detail は町字、city は市の代表点（所在地を照合できなかった）
     dimension: categorical
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_file の sha256 に当たります

@@ -75,3 +75,5 @@ models:
         data_type: VARCHAR
       - name: notes
         data_type: VARCHAR
+      - name: source_sha256
+        data_type: VARCHAR

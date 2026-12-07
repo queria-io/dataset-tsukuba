@@ -31,3 +31,6 @@ columns:
   - name: local_government_code
     title: 全国地方公共団体コード
     entity: city
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を作ったファイル。source_file の sha256 に当たります

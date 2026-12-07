@@ -7,5 +7,6 @@ SELECT *
 FROM read_csv(
     'data/public_wireless_lan/*.csv',
     header = true,
+    filename = true,
     all_varchar = true
 )

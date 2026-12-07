@@ -13,6 +13,7 @@ SELECT
     '投票所'                                          AS polling_place_type,
     REPLACE(REPLACE("投票区", chr(13), ''), chr(10), '') AS voting_district,
     NULLIF("対象地区", '')                           AS target_areas,
-    "地区"                                            AS region
+    "地区"                                            AS region,
+    filename                                          AS source_path
 FROM {{ ref('raw_tsukuba_polling_place') }}
 WHERE TRY_CAST("投票区番号" AS INTEGER) IS NOT NULL

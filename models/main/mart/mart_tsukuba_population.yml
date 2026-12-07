@@ -43,3 +43,5 @@ models:
         data_type: VARCHAR
         constraints:
           - type: not_null
+      - name: source_sha256
+        data_type: VARCHAR

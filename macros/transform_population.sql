@@ -1,4 +1,5 @@
-{% macro transform_population(source_table) %}
+{# source_path を立てると、行の元のファイル（read_csv の filename）を source_path に残す #}
+{% macro transform_population(source_table, source_path=false) %}
 WITH renamed AS (
     SELECT
         "全国地方公共団体コード" as lg_code,
@@ -23,7 +24,8 @@ WITH renamed AS (
         "70-74歳の男性" as male_70_74, "70-74歳の女性" as female_70_74,
         "75-79歳の男性" as male_75_79, "75-79歳の女性" as female_75_79,
         "80-84歳の男性" as male_80_84, "80-84歳の女性" as female_80_84,
-        "85歳以上の男性" as male_85_plus, "85歳以上の女性" as female_85_plus
+        "85歳以上の男性" as male_85_plus, "85歳以上の女性" as female_85_plus{% if source_path %},
+        filename as source_path{% endif %}
     FROM {{ source_table }}
 )
 SELECT
@@ -49,7 +51,8 @@ SELECT
         WHEN age_sex LIKE '%_80_84' THEN '80-84'
         WHEN age_sex LIKE '%_85_plus' THEN '85+'
     END as age_group,
-    population
+    population{% if source_path %},
+    source_path{% endif %}
 FROM renamed
 UNPIVOT (
     population FOR age_sex IN (

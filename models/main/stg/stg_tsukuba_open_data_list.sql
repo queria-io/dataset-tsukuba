@@ -13,6 +13,7 @@ SELECT
     NULLIF("ライセンス", '')                         AS license,
     TRY_CAST(NULLIF("登録日", '') AS DATE)            AS published_date,
     TRY_CAST(NULLIF("最終更新日", '') AS DATE)        AS last_modified_date,
-    NULLIF("備考", '')                               AS notes
+    NULLIF("備考", '')                               AS notes,
+    filename                                          AS source_path
 FROM {{ ref('raw_tsukuba_open_data_list') }}
 WHERE NULLIF("データ名称", '') IS NOT NULL

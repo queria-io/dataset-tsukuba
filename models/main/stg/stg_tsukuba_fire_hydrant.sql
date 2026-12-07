@@ -23,5 +23,6 @@ SELECT
     TRY_CAST(REPLACE("管径", ',', '') AS INTEGER)     AS diameter,
     TRY_CAST(REPLACE("容量", ',', '') AS DOUBLE)      AS capacity,
     NULLIF("管轄署所", '')                           AS fire_station,
-    NULLIF("公私別区分", '')                         AS ownership
+    NULLIF("公私別区分", '')                         AS ownership,
+    filename                                          AS source_path
 FROM located

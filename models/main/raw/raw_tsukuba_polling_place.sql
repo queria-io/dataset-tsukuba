@@ -7,5 +7,6 @@ SELECT *
 FROM read_csv(
     'data/polling_place.csv',
     header = true,
+    filename = true,
     all_varchar = true
 )
