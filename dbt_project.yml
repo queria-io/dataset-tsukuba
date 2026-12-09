@@ -24,29 +24,30 @@ on-run-start:
 models:
   tsukuba:
     +database: tsukuba
-    main:
+    # 市の HP から取る表（英語の列名）。raw・stg・intermediate は公開しない（geocode と address は Python のモデルが読むので表にし、hidden にする）
+    city:
       raw:
-        +materialized: table
+        +materialized: ephemeral
       stg:
-        +materialized: table
+        +materialized: ephemeral
+      intermediate:
+        +materialized: ephemeral
       mart:
         +materialized: table
+    # 自治体標準オープンデータセットの定義書どおりの列名・並びで並べた表（市の HP から取ったもの）
     ods:
-      +materialized: table
-    # CKAN（つくば市オープンデータカタログ）から取る表のアーカイブ。main・ods は市の HP から取る。
-    # raw・stg は公開しない
-    ckan:
-      raw:
-        +materialized: ephemeral
-      stg:
-        +materialized: ephemeral
       mart:
         +materialized: table
-      ods:
-        +materialized: table
+
+vars:
+  public_names: true
+  # 自治体標準オープンデータセットの定義書の列名（日本語）のまま持つ表
+  standard_tables: ["ods.*"]
 
 seeds:
   tsukuba:
+    # 公開しない seed。スキーマ main は使わない
+    +schema: city
     # tsukuba_emergency_shelter_20241201: つくば市指定緊急避難場所（2024年12月時点、ODF形式）
     tsukuba_emergency_shelter_20241201:
       +column_types:
