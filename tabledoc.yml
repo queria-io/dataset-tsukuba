@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: tsukuba
-title: つくば市オープンデータ
-description: |-
-  つくば市が公開しているオープンデータです。地区別・性別・年齢階級別の人口と、指定緊急避難場所・消防水利・投票所・介護保険事業所・子育て施設・市立学校・駐輪場などの一覧を収録しています。
+title:
+  ja: つくば市オープンデータ
+  en: Tsukuba City Open Data
+description:
+  ja: |-
+    つくば市が公開しているオープンデータです。地区別・性別・年齢階級別の人口と、指定緊急避難場所・消防水利・投票所・介護保険事業所・子育て施設・市立学校・駐輪場などの一覧を収録しています。
 
-  出典：つくば市公式ウェブサイトのオープンデータ（つくば市）。ckan スキーマはつくば市オープンデータカタログ（つくば市）。Queria が加工したものです。
+    出典：つくば市公式ウェブサイトのオープンデータ（つくば市）。ckan スキーマはつくば市オープンデータカタログ（つくば市）。Queria が加工したものです。
+  en: |-
+    Open data published by Tsukuba City. It holds population by district, sex and age group, and lists of designated emergency evacuation sites, firefighting water sources, polling places, long-term care insurance providers, child-care facilities, municipal schools and bicycle parking lots.
+
+    Source: Open data on the Tsukuba City official website (Tsukuba City). The ckan schema is from the Tsukuba City Open Data Catalog (Tsukuba City). Processed by Queria.
 image: cover.png
 topics:
   - オープンデータ
