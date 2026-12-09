@@ -3,7 +3,7 @@
 1. population: 地域・年齢別人口を取得
 2. ods:        自治体標準オープンデータセットの各一覧を取得
 
-どちらも市の HP（main・ods）と CKAN（ckan のアーカイブ）の両方から取る。
+どちらも市の HP から取る。
 3. dbt:        ビルド
 
 取得を毎回やり直すので、上流に新しい時点が増えれば次のビルドで自動的に入る。
@@ -42,24 +42,23 @@ def dbt_build():
 
 
 def main():
-    # main・ods は市の HP から、ckan（アーカイブ）は CKAN から取る
-    for source, root in (("hp", "data"), ("ckan", "data/ckan")):
-        logger.info("1/3: population (地域・年齢別人口, %s)", source)
-        download_population(source, f"{root}/population")
+    root = "data"
+    logger.info("1/3: population (地域・年齢別人口)")
+    download_population(f"{root}/population")
 
-        logger.info("2/3: ods (自治体標準オープンデータセットの各一覧, %s)", source)
-        download_public_wireless_lan(source, f"{root}/public_wireless_lan")
-        download_fire_hydrant(source, f"{root}/fire_hydrant")
-        download_polling_place(source, f"{root}/polling_place", f"{root}/polling_place.csv")
-        download_care_service(source, f"{root}/xlsx", f"{root}/care_service.csv")
-        download_preschool(source, f"{root}/preschool")
-        download_educational_institution(source, f"{root}/xlsx", f"{root}/educational_institution.csv")
-        download_bicycle_parking(source, f"{root}/xlsx", f"{root}/bicycle_parking.csv")
-        download_parking(source, f"{root}/xlsx", f"{root}/parking.csv")
-        download_open_data_list(source, f"{root}/open_data_list")
+    logger.info("2/3: ods (自治体標準オープンデータセットの各一覧)")
+    download_public_wireless_lan(f"{root}/public_wireless_lan")
+    download_fire_hydrant(f"{root}/fire_hydrant")
+    download_polling_place(f"{root}/polling_place", f"{root}/polling_place.csv")
+    download_care_service(f"{root}/xlsx", f"{root}/care_service.csv")
+    download_preschool(f"{root}/preschool")
+    download_educational_institution(f"{root}/xlsx", f"{root}/educational_institution.csv")
+    download_bicycle_parking(f"{root}/xlsx", f"{root}/bicycle_parking.csv")
+    download_parking(f"{root}/xlsx", f"{root}/parking.csv")
+    download_open_data_list(f"{root}/open_data_list")
 
-        # 取得したファイルの一覧。city の source_files になり、各行の source_sha256 が指す
-        source_file.write(Path(root) / "source_file.parquet")
+    # 取得したファイルの一覧。city の source_files になり、各行の source_sha256 が指す
+    source_file.write(Path(root) / "source_file.parquet")
 
     logger.info("3/3: dbt build")
     dbt_build()

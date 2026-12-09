@@ -1,31 +1,22 @@
-"""つくば市オープンデータカタログ (CKAN) からリソースを取得する。ckan スキーマ（アーカイブ）が使う。
-
-市のデータは市公式サイト（pipelines/hp.py）が新しく、CKAN へは年 1 回ほど写されるだけ。
-全リソースが CC BY 4.0 で提供されている。HP の取得もここの _get・download を使う。
-"""
+"""市の HP（pipelines/hp.py）のリソースを取得する共通の処理。全リソースが CC BY 4.0 で提供されている。"""
 
 from __future__ import annotations
 
-import json
 import logging
 import time
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from pipelines import source_file
 
-logger = logging.getLogger("pipelines.ckan")
-
-CKAN_BASE = "https://t1070170.dupf.jp/ckan"
+logger = logging.getLogger("pipelines.fetch")
 
 # 素の urllib は 403 を返される配信元があるので、必ず名乗る
 USER_AGENT = "queria-dataset-tsukuba (+https://github.com/queria-io/dataset-tsukuba)"
 
-# ポータルは自治体の共同利用基盤で、一括アクセスで弾かれた実績のある系統。
-# 同時取得はせず、1件ごとに間を置く
+# 一括アクセスで弾かれた実績がある。同時取得はせず、1件ごとに間を置く
 FETCH_INTERVAL_SEC = 0.3
 
 # 数十件を連続で取るので、1件の一時的な失敗でビルド全体を落とさない。
@@ -83,57 +74,6 @@ def to_utf8(raw: bytes) -> bytes:
     return text.encode("utf-8")
 
 
-def search_resources(query: str, fmt: str) -> list[Resource]:
-    """`query` に一致するデータセットの、`fmt` 形式のリソースをすべて返す。
-
-    CKAN の package_search は既定で20件しか返さないので、rows を明示して取り切る。
-    """
-    url = f"{CKAN_BASE}/api/3/action/package_search?q={quote(query)}&rows=1000"
-    payload = json.loads(_get(url))
-    result = payload["result"]
-    if len(result["results"]) < result["count"]:
-        raise RuntimeError(
-            f"ckan: {query!r} は {result['count']} 件あるのに {len(result['results'])} 件しか返らなかった"
-        )
-    logger.info("ckan: %r に %d データセット", query, len(result["results"]))
-
-    resources: list[Resource] = []
-    for pkg in result["results"]:
-        for res in pkg.get("resources", []):
-            if (res.get("format") or "").upper() != fmt.upper():
-                continue
-            resources.append(
-                Resource(
-                    dataset_title=pkg.get("title", ""),
-                    name=res.get("name") or "",
-                    fmt=fmt.upper(),
-                    url=res["url"],
-                )
-            )
-    return resources
-
-
-def package_resources(package_id: str, fmt: str) -> list[Resource]:
-    """データセット `package_id` の、`fmt` 形式のリソースをすべて返す。
-
-    検索語では別系統のデータセットが混ざるので、ID が決まっているものは package_show で取る。
-    """
-    url = f"{CKAN_BASE}/api/3/action/package_show?id={quote(package_id)}"
-    pkg = json.loads(_get(url))["result"]
-    resources = [
-        Resource(
-            dataset_title=pkg.get("title", ""),
-            name=res.get("name") or "",
-            fmt=fmt.upper(),
-            url=res["url"],
-        )
-        for res in pkg.get("resources", [])
-        if (res.get("format") or "").upper() == fmt.upper()
-    ]
-    logger.info("ckan: %s に %s が %d 件", package_id, fmt.upper(), len(resources))
-    return resources
-
-
 def download(
     resources: list[Resource], dest: Path, *, normalize_encoding: bool = False
 ) -> list[Path]:
@@ -142,8 +82,7 @@ def download(
     ファイル名はリソース名をそのまま使う。**リソース名は上流が決める値**なので、
     ディレクトリを跨ぐ名前は受け付けない。
 
-    同名のリソースが複数のデータセットに現れることがある（つくば市の CKAN には
-    同一内容・同一ファイル名の重複登録が実在する）。2件目以降は取得しない。
+    同名のリソースが複数あるときは、2件目以降は取得しない。
 
     取得したファイルは pipelines/source_file に記録する（sha256 は上流のままのバイト列で計算する）。
     `normalize_encoding` を立てると、記録したあとでテキストとして UTF-8 に揃える。バイナリには使わない。
@@ -156,7 +95,7 @@ def download(
             continue
         seen.add(res.name)
         if Path(res.name).name != res.name or res.name in ("", ".", ".."):
-            raise RuntimeError(f"ckan: リソース名がファイル名として使えない: {res.name!r}")
+            raise RuntimeError(f"リソース名がファイル名として使えない: {res.name!r}")
 
         path = dest / res.name
         written.append(path)

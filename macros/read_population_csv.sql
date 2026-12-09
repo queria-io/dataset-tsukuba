@@ -6,7 +6,7 @@ from read_csv(
     '{{ path }}',
     header=true,
     filename=true,
-    {# 取得時に UTF-8 へ揃えている (pipelines/ckan.py の to_utf8)。
+    {# 取得時に UTF-8 へ揃えている (pipelines/fetch.py の to_utf8)。
        上流は CP932 と UTF-8 が混在していて、片方を指定すると必ずどちらかで落ちる #}
     encoding='utf-8',
     null_padding=true,
