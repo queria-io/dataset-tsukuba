@@ -1,6 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 駅前広場駐車場
-description: つくば市が公開する駅前広場駐車場（送迎用の市営駐車場）の一覧。1行が1駐車場で、最寄りの TX 駅・所在地・利用時間・駐車できる車両・料金・台数を持つ。元データに緯度経度は無く、所在地から Queria の geocoder で求めた緯度経度を持つ。
+title:
+  ja: つくば市 駅前広場駐車場
+  en: Tsukuba City station plaza parking lots
+description:
+  ja: |-
+    つくば市が公開する駅前広場駐車場（送迎用の市営駐車場）の一覧です。1 行が 1 駐車場で、最寄りの TX 駅・所在地・利用時間・駐車できる車両・料金・台数を持ちます。
+
+    - 元のデータに緯度経度はありません。緯度経度は、所在地から Queria の geocoder で求めています
+  en: |-
+    A list of the station plaza parking lots (municipal parking lots for pick-up and drop-off) published by Tsukuba City. Each row is one parking lot, with the nearest TX station, address, hours of use, types of vehicles that can park, fees, and capacity.
+
+    - The original data has no latitude or longitude. They are obtained from the address with the Queria geocoder
 topics:
   - 駐車場
   - つくばエクスプレス

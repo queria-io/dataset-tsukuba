@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 介護保険事業所
-description: |-
-  つくば市の介護保険事業所一覧です。1 行が事業所とサービスの組で、事業所名・サービス種類・所在地・介護保険事業所番号などを持ちます。
+title:
+  ja: つくば市 介護保険事業所
+  en: Tsukuba City long-term care insurance providers
+description:
+  ja: |-
+    つくば市の介護保険事業所の一覧です。1 行が事業所とサービスの組で、事業所名・サービス種類・所在地・介護保険事業所番号などを持ちます。
 
-  - 同じ事業所が複数のサービスを持つと複数行に現れます
-  - 緯度経度は市の一覧に無いので、所在地から Queria の geocoder で求めた
+    - 同じ事業所が複数のサービスを持つと、複数行に現れます
+    - 緯度経度は市の一覧に無いので、所在地から Queria の geocoder で求めています
+  en: |-
+    A list of the long-term care insurance providers in Tsukuba City. Each row is one pair of a provider and a service, with the provider name, service type, address, and long-term care insurance provider number.
+
+    - A provider that offers several services appears in several rows
+    - The city's list has no latitude or longitude, so they are obtained from the address with the Queria geocoder
 topics:
   - 介護
   - 介護保険

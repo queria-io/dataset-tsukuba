@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 消防水利
-description: |-
-  つくば市の消防水利（防火水槽と消火栓）の一覧です。1 行が 1 水利で、種別・緯度経度・管轄署所を持ちます。
+title:
+  ja: つくば市 消防水利
+  en: Tsukuba City firefighting water sources
+description:
+  ja: |-
+    つくば市の消防水利（防火水槽と消火栓）の一覧です。1 行が 1 水利で、種別・緯度経度・管轄署所を持ちます。
 
-  - 種別は facility_type で区別します
-  - 住所はありません
+    - 種別は facility_type で区別します
+    - 住所はありません
+  en: |-
+    A list of the firefighting water sources (fire cisterns and fire hydrants) of Tsukuba City. Each row is one water source, with its type, latitude and longitude, and the fire station in charge.
+
+    - The type is given in facility_type
+    - There is no address
 topics:
   - 消防水利
   - 消火栓

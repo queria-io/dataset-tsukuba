@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 投票所一覧（標準形式）
-description: |-
-  つくば市の投票所を、デジタル庁「自治体標準オープンデータセット」の投票所一覧の列名・並びで並べたものです。CSV や Excel でダウンロードすると、そのまま標準形式のファイルとして使えます。
+title:
+  ja: つくば市 投票所一覧（標準形式）
+  en: Tsukuba City polling place list (standard format)
+description:
+  ja: |-
+    つくば市の投票所を、デジタル庁「自治体標準オープンデータセット」の投票所一覧の列名・並びで並べたものです。CSV や Excel でダウンロードすると、そのまま標準形式のファイルとして使えます。
 
-  - SQL で使うときは、同じ行を英語の列名で持つ city のテーブルが扱いやすいです
-  - ID は投票区番号です
-  - 緯度・経度は市の一覧に無いので、所在地から Queria の geocoder で求めました。所在地を照合できなかった行は空欄です
+    - SQL で使うときは、同じ行を英語の列名で持つ city のテーブルが扱いやすいです
+    - ID は投票区番号です
+    - 緯度・経度は市の一覧に無いので、所在地から Queria の geocoder で求めました。所在地を照合できなかった行は空欄です
+  en: |-
+    The polling places of Tsukuba City, arranged with the column names and order of the Polling Place List in the Digital Agency's "Standard Open Dataset for Local Governments". Download it as CSV or Excel to use it as a file in the standard format as is.
+
+    - For use in SQL, the table in the city schema that has the same rows with English column names is easier to work with
+    - The ID is the voting district number
+    - The city list has no latitude or longitude, so they are obtained from the address with the Queria geocoder. Rows whose address could not be matched are left blank
 topics:
   - 自治体標準オープンデータセット
   - 投票所

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 公衆無線LANアクセスポイント
-description: |-
-  つくば市の公衆無線LANアクセスポイント一覧です。1 行が設置場所と SSID の組です。
+title:
+  ja: つくば市 公衆無線LANアクセスポイント
+  en: Tsukuba City public wireless LAN access points
+description:
+  ja: |-
+    つくば市の公衆無線LANアクセスポイントの一覧です。1 行が設置場所と SSID の組です。
 
-  - 同じ施設に SSID が複数あると複数行に現れます
-  - 緯度経度は市の一覧に無いので、所在地から Queria の geocoder で求めた
+    - 同じ施設に SSID が複数あると、複数行に現れます
+    - 緯度経度は市の一覧に無いので、所在地から Queria の geocoder で求めています
+  en: |-
+    A list of the public wireless LAN access points of Tsukuba City. Each row is one pair of an installation site and an SSID.
+
+    - A facility with several SSIDs appears in several rows
+    - The city's list has no latitude or longitude, so they are obtained from the address with the Queria geocoder
 topics:
   - 公衆無線LAN
   - Wi-Fi

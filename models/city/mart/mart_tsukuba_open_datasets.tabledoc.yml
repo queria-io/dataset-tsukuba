@@ -1,6 +1,12 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 オープンデータ一覧
-description: つくば市が公開するオープンデータの一覧。1行が1データで、データ名称・分類・掲載ページの URL・ライセンス・最終更新日を持つ。
+title:
+  ja: つくば市 オープンデータ一覧
+  en: Tsukuba City open data catalog
+description:
+  ja: |-
+    つくば市が公開するオープンデータの一覧です。1 行が 1 データで、データ名称・分類・掲載ページの URL・ライセンス・最終更新日を持ちます。
+  en: |-
+    A list of the open data published by Tsukuba City. Each row is one dataset, with the dataset name, category, URL of the page that lists it, license, and last update date.
 topics:
   - オープンデータ
   - カタログ

@@ -1,11 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 取得したファイル
-description: |-
-  このデータセットを作るときに市の HP から取得したファイルの一覧です。1 行が 1 つのファイルです。
+title:
+  ja: 取得したファイル
+  en: Source files
+description:
+  ja: |-
+    このデータセットを作るときに市の HP から取得したファイルの一覧です。1 行が 1 つのファイルです。
 
-  - ほかのテーブルの source_sha256 が、この sha256 に当たります
-  - 市の HP は更新のたびにファイルを差し替え、前のファイルを消します。取得したファイルは
-    `https://data.queria.io/datasets/queria/tsukuba/assets/<sha256>` から取得できます
+    - ほかのテーブルの source_sha256 は、このテーブルの sha256 に当たります
+    - 市の HP は、更新のたびにファイルを差し替えて前のファイルを消します。取得したファイルは `https://data.queria.io/datasets/queria/tsukuba/assets/<sha256>` から取得できます
+  en: |-
+    A list of the files retrieved from the city website to build this dataset. Each row is one file.
+
+    - source_sha256 in the other tables corresponds to sha256 in this table
+    - The city website replaces a file with the new one at each update and deletes the previous file. The retrieved files can be downloaded from `https://data.queria.io/datasets/queria/tsukuba/assets/<sha256>`
 primary_key: [sha256]
 columns:
   - name: source_url

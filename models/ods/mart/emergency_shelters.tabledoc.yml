@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 指定緊急避難場所一覧（標準形式）
-description: |-
-  つくば市の指定緊急避難場所を、デジタル庁「自治体標準オープンデータセット」の指定緊急避難場所一覧の列名・並びで並べたものです。CSV や Excel でダウンロードすると、そのまま標準形式のファイルとして使えます。
+title:
+  ja: つくば市 指定緊急避難場所一覧（標準形式）
+  en: Tsukuba City designated emergency evacuation site list (standard format)
+description:
+  ja: |-
+    つくば市の指定緊急避難場所を、デジタル庁「自治体標準オープンデータセット」の指定緊急避難場所一覧の列名・並びで並べたものです。CSV や Excel でダウンロードすると、そのまま標準形式のファイルとして使えます。
 
-  - SQL で使うときは、同じ行を英語の列名で持つ city のテーブルが扱いやすいです
-  - 市が公表していない災害種別は空欄です
+    - SQL で使うときは、同じ行を英語の列名で持つ city のテーブルが扱いやすいです
+    - 市が公表していない災害種別は空欄です
+  en: |-
+    The designated emergency evacuation sites of Tsukuba City, arranged with the column names and order of the Designated Emergency Evacuation Site List in the Digital Agency's "Standard Open Dataset for Local Governments". Download it as CSV or Excel to use it as a file in the standard format as is.
+
+    - For use in SQL, the table in the city schema that has the same rows with English column names is easier to work with
+    - Disaster types that the city does not publish are blank
 topics:
   - 自治体標準オープンデータセット
   - 指定緊急避難場所

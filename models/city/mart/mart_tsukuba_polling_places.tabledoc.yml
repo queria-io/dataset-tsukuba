@@ -1,6 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 投票所
-description: つくば市が公開する投票所一覧。1行が1投票区の投票所で、投票区名・投票所の名称と所在地・対象となる地区を持つ。期日前投票所は含まない。元データに緯度経度は無く、所在地から Queria の geocoder で求めた緯度経度を持つ。
+title:
+  ja: つくば市 投票所
+  en: Tsukuba City polling places
+description:
+  ja: |-
+    つくば市が公開する投票所の一覧です。1 行が 1 投票区の投票所で、投票区名・投票所の名称と所在地・対象となる地区を持ちます。
+
+    - 期日前投票所は含みません
+    - 元のデータに緯度経度はありません。緯度経度は、所在地から Queria の geocoder で求めています
+  en: |-
+    A list of the polling places published by Tsukuba City. Each row is the polling place of one voting district, with the voting district name, the name and address of the polling place, and the areas it covers.
+
+    - Early voting places are not included
+    - The original data has no latitude or longitude. They are obtained from the address with the Queria geocoder
 topics:
   - 選挙
   - 投票所

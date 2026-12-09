@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: つくば市 子育て施設
-description: |-
-  つくば市の子育て施設（保育所・幼稚園・認定こども園・地域子育て支援拠点）の一覧です。1 行が 1 施設で、元の一覧を source_dataset に持ちます。
+title:
+  ja: つくば市 子育て施設
+  en: Tsukuba City child-care facilities
+description:
+  ja: |-
+    つくば市の子育て施設（保育所・幼稚園・認定こども園・地域子育て支援拠点）の一覧です。1 行が 1 施設で、元の一覧を source_dataset に持ちます。
 
-  - 複数の一覧に載る認定こども園は、認可保育所等一覧の行だけを残しています
+    - 複数の一覧に載る認定こども園は、認可保育所等一覧の行だけを残しています
+  en: |-
+    A list of the child-care facilities of Tsukuba City (nursery schools, kindergartens, centers for early childhood education and care, and community child-rearing support centers). Each row is one facility, and source_dataset has the original list it came from.
+
+    - A center for early childhood education and care that appears in several lists keeps only the row from the list of licensed nursery schools
 topics:
   - 子育て
   - 保育所
