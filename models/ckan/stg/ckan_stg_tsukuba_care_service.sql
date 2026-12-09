@@ -1,4 +1,3 @@
-{{ config(alias='stg_tsukuba_care_service') }}
 {# 1 行が事業所 × サービスの組。介護保険事業所番号は 10 桁だが、Excel の数値として
    保存されているせいで先頭の 0 が落ちている（872001813 は 0872001813）ので、数字だけの番号は 10 桁に戻す #}
 SELECT
@@ -18,8 +17,8 @@ SELECT
     CASE WHEN regexp_full_match("介護保険事業所番号", '[0-9]+') THEN lpad("介護保険事業所番号", 10, '0')
          ELSE NULLIF("介護保険事業所番号", '') END    AS business_number,
     TRY_CAST("定員" AS INTEGER)                       AS capacity,
-    COALESCE("介護予防" IN ('〇', '○'), false)       AS preventive_care,
-    COALESCE("総合事業" IN ('〇', '○'), false)       AS comprehensive_service,
+    COALESCE("介護予防" IN ('〇', '○'), false)       AS has_preventive_care,
+    COALESCE("総合事業" IN ('〇', '○'), false)       AS has_comprehensive_service,
     NULLIF("圏域", '')                               AS service_area,
     TRY_CAST("指定年月日" AS DATE)                    AS designated_date,
     NULLIF("みなし区分", '')                         AS deemed_category

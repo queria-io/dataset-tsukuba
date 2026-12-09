@@ -1,4 +1,3 @@
-{{ config(alias='stg_tsukuba_open_data_list') }}
 SELECT
     "都道府県コード又は市区町村コード"              AS local_government_code,
     NULLIF("NO", '')                                 AS dataset_id,
@@ -9,7 +8,7 @@ SELECT
     NULLIF("データ形式", '')                         AS file_format,
     NULLIF("分類", '')                               AS category,
     NULLIF("更新頻度", '')                           AS update_frequency,
-    NULLIF("URL", '')                                AS url,
+    NULLIF("URL", '')                                AS dataset_url,
     NULLIF("API対応有無", '')                        AS api_available,
     NULLIF("ライセンス", '')                         AS license,
     TRY_CAST(NULLIF("登録日", '') AS DATE)            AS published_date,

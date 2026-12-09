@@ -1,4 +1,3 @@
-{{ config(alias='raw_tsukuba_public_kindergarten') }}
 {# 市立幼稚園一覧の CSV（CKAN sirituyoutien）。pipelines/ods.py が UTF-8 に揃えて置く。末尾に空行がある #}
 SELECT *
 FROM read_csv(

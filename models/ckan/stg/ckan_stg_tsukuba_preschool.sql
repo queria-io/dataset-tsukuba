@@ -1,4 +1,3 @@
-{{ config(alias='stg_tsukuba_preschool') }}
 {# 子育て施設は 4 つの一覧に分かれているので、列を揃えて縦につなぐ。
    - 私立幼稚園・認定こども園一覧の認定こども園は、認可保育所等一覧にも同じ名称・住所で載っているので、
      認可保育所等一覧の行を残す（列が多い）
@@ -33,7 +32,7 @@ unioned AS (
         NULLIF("閉園（土曜日）", '')                 AS saturday_end_time,
         NULLIF("一時預かりの有無", '')               AS temporary_care,
         CAST(NULL AS VARCHAR)                         AS attendance_area,
-        NULLIF("URL", '')                            AS url,
+        NULLIF("URL", '')                            AS website_url,
         NULLIF("備考", '')                           AS notes,
         NULLIF("法人番号", '')                       AS legal_entity_number,
         NULLIF("認可等年月日", '')                   AS authorized_date
@@ -111,6 +110,6 @@ SELECT
     saturday_end_time,
     temporary_care,
     attendance_area,
-    url,
+    website_url,
     notes
 FROM unioned

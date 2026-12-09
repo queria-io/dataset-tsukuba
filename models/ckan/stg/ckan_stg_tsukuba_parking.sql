@@ -1,4 +1,3 @@
-{{ config(alias='stg_tsukuba_parking') }}
 SELECT
     '082201'                                          AS local_government_code,
     "No"                                              AS facility_id,

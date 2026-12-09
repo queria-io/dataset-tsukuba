@@ -1,4 +1,3 @@
-{{ config(alias='stg_tsukuba_public_wireless_lan') }}
 SELECT
     "都道府県コード又は市区町村コード"              AS local_government_code,
     "番号"                                            AS facility_id,
@@ -11,9 +10,9 @@ SELECT
     NULLIF("方書", '')                               AS building_name,
     NULLIF("設置者", '')                             AS installer,
     NULLIF("電話番号", '')                           AS phone_number,
-    NULLIF("内線番号", '')                           AS phone_ext,
+    NULLIF("内線番号", '')                           AS phone_extension,
     NULLIF("SSID", '')                               AS ssid,
     NULLIF("提供エリア", '')                         AS coverage_area,
-    NULLIF("URL", '')                                AS url,
+    NULLIF("URL", '')                                AS website_url,
     NULLIF("備考", '')                               AS notes
 FROM {{ ref('ckan_raw_tsukuba_public_wireless_lan') }}

@@ -1,4 +1,3 @@
-{{ config(alias='raw_tsukuba_private_kindergarten') }}
 {# 私立幼稚園・認定こども園一覧の XLSX（CKAN l012_001）。pipelines/ods.py がシートを CSV にして置く #}
 SELECT *
 FROM read_csv(

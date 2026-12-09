@@ -1,4 +1,3 @@
-{{ config(alias='raw_tsukuba_care_service') }}
 {# 介護保険事業所一覧の XLSX（CKAN o009_001）。pipelines/ods.py がシートを CSV にして置く #}
 SELECT *
 FROM read_csv(

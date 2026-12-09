@@ -2,9 +2,9 @@
 {% macro transform_population(source_table, source_path=false) %}
 WITH renamed AS (
     SELECT
-        "全国地方公共団体コード" as lg_code,
+        "全国地方公共団体コード" as local_government_code,
         "地域コード" as area_code,
-        "地方公共団体名" as lg_name,
+        "地方公共団体名" as local_government_name,
         "調査年月日"::date as reference_date,
         "地域名" as area_name,
         "0-4歳の男性" as male_0_4, "0-4歳の女性" as female_0_4,
@@ -29,7 +29,7 @@ WITH renamed AS (
     FROM {{ source_table }}
 )
 SELECT
-    lg_code, area_code, lg_name, reference_date, area_name,
+    local_government_code, area_code, local_government_name, reference_date, area_name,
     CASE WHEN age_sex LIKE 'male_%' THEN 'male' ELSE 'female' END as sex,
     CASE
         WHEN age_sex LIKE '%_0_4' THEN '0-4'

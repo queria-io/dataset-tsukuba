@@ -3,6 +3,6 @@
 SELECT expected.source_dataset
 FROM (VALUES ('1005842'), ('1005665'), ('1012715'), ('1001133')) AS expected(source_dataset)
 WHERE NOT EXISTS (
-    SELECT 1 FROM {{ ref('mart_tsukuba_preschool') }} AS p
+    SELECT 1 FROM {{ ref('mart_tsukuba_preschools') }} AS p
     WHERE p.source_dataset = expected.source_dataset
 )

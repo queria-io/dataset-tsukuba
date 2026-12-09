@@ -58,7 +58,7 @@ def main():
         download_parking(source, f"{root}/xlsx", f"{root}/parking.csv")
         download_open_data_list(source, f"{root}/open_data_list")
 
-        # 取得したファイルの一覧。main の source_file になり、各行の source_sha256 が指す
+        # 取得したファイルの一覧。city の source_files になり、各行の source_sha256 が指す
         source_file.write(Path(root) / "source_file.parquet")
 
     logger.info("3/3: dbt build")

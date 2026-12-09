@@ -3,7 +3,7 @@
 所在地ごとに 1 回だけ問い合わせ、25 件ずつの一括変換（POST /v1/forward/batch）で呼ぶ。
 API キーは環境変数 QUERIA_API_KEY で渡す。
 
-dbt の stg のモデル stg_tsukuba_geocode から呼ぶ。
+dbt の intermediate のモデル int_tsukuba_geocode から呼ぶ。
 """
 
 import json

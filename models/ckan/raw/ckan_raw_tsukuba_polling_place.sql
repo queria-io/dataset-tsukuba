@@ -1,4 +1,3 @@
-{{ config(alias='raw_tsukuba_polling_place') }}
 {# 投票所一覧の XLSX（CKAN m027_001）。地区ごとのシートを pipelines/ods.py が
    1 本の CSV につなぎ、元のシート名を「地区」列に入れている。
    各シートの末尾にある「計」の行もそのまま入っている #}
