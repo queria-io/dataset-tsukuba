@@ -1,0 +1,52 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: つくば市 公衆無線LANアクセスポイント一覧（標準形式）
+  en: Tsukuba City public wireless LAN access point list (standard format)
+description:
+  ja: |-
+    つくば市の公衆無線LANアクセスポイントを、デジタル庁「自治体標準オープンデータセット」の公衆無線LANアクセスポイント一覧の列名・並びで並べたものです。CSV や Excel でダウンロードすると、そのまま標準形式のファイルとして使えます。
+
+    - SQL で使うときは、同じ行を英語の列名で持つ city のテーブルが扱いやすいです
+    - 町字・連絡先などは市の CSV にないため空欄です
+    - 緯度・経度は市の一覧に無いので、所在地から Queria の geocoder で求めました。所在地を照合できなかった行は空欄です
+  en: |-
+    The public wireless LAN access points of Tsukuba City, arranged with the column names and order of the Public Wireless LAN Access Point List in the Digital Agency's "Standard Open Dataset for Local Governments". Download it as CSV or Excel to use it as a file in the standard format as is.
+
+    - For use in SQL, the table in the city schema that has the same rows with English column names is easier to work with
+    - Town names, contact details, and similar items are blank because the city CSV does not have them
+    - The city list has no latitude or longitude, so they are obtained from the address with the Queria geocoder. Rows whose address could not be matched are left blank
+topics:
+  - 自治体標準オープンデータセット
+  - 公衆無線LAN
+  - Wi-Fi
+  - つくば市
+sources: ["1006152"]
+columns:
+  - name: 全国地方公共団体コード
+  - name: 法人番号
+  - name: ID
+  - name: 地方公共団体名
+  - name: 名称
+  - name: 名称_カナ
+  - name: 名称_英語
+  - name: 所在地_全国地方公共団体コード
+  - name: 町字ID
+  - name: 所在地_連結表記
+  - name: 所在地_都道府県
+  - name: 所在地_市区町村
+  - name: 所在地_町字
+  - name: 所在地_番地以下
+  - name: 建物名等(方書)
+  - name: 緯度
+  - name: 経度
+  - name: 設置者
+  - name: 電話番号
+  - name: 内線番号
+  - name: 連絡先メールアドレス
+  - name: 連絡先FormURL
+  - name: 連絡先備考（その他、SNSなど）
+  - name: 郵便番号
+  - name: SSID
+  - name: 提供エリア
+  - name: URL
+  - name: 備考

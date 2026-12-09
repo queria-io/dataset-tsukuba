@@ -4,7 +4,7 @@
 
 ## 更新
 
-### 指定緊急避難場所（mart_tsukuba_emergency_shelter）
+### 指定緊急避難場所（city.emergency_shelters）
 
 公式 CSV が更新されたら、`scripts/convert_shelter.py` で seeds を再生成します。住所の照合には Queria のジオコーダー（https://geocoder.queria.io）を使います。
 

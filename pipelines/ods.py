@@ -1,6 +1,6 @@
-"""自治体標準オープンデータセットの各一覧を市の HP（main・ods）と CKAN（ckan のアーカイブ）から取得する。
+"""自治体標準オープンデータセットの各一覧を市の HP から取得する。
 
-HP はページの URL、CKAN はデータセットの ID で一覧ごとに取得先が決まっている（SOURCES）。
+一覧ごとに取得先のページの URL が決まっている（SOURCES）。
 CSV は CP932 で配られているため、取得の時点で UTF-8 に揃える。
 """
 
@@ -14,52 +14,38 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 from pipelines import source_file
-from pipelines.ckan import Resource, download, package_resources
+from pipelines.fetch import Resource, download
 from pipelines.hp import page_resources
 
 logger = logging.getLogger("pipelines.ods")
 
 HP = "https://www.city.tsukuba.lg.jp"
 
-# 一覧ごとの取得先。CKAN は ID、HP はページの URL とファイル名の決まり（ページに別の表のファイルが同居するもの）。
+# 一覧ごとの取得先。ページの URL と、ファイル名の決まり（ページに別の表のファイルが同居するもの）。
 # 市立幼稚園一覧は HP に無く、市立学校の一覧の幼稚園のシートが同じ園を持つ
-SOURCES: dict[str, dict[str, tuple[str, str]]] = {
-    "ckan": {
-        "public_wireless_lan": ("k006_001", ""),
-        "fire_hydrant": ("n007_001", ""),
-        "polling_place": ("m027_001", ""),
-        "care_service": ("o009_001", ""),
-        "nursery": ("o019_001", ""),
-        "private_kindergarten": ("l012_001", ""),
-        "public_kindergarten": ("sirituyoutien", ""),
-        "childcare_support": ("o014_001", ""),
-        "school": ("l010_001", ""),
-        "bicycle_parking": ("j008_001", ""),
-        "parking": ("j009_001", ""),
-        "open_data_list": ("m009_001", ""),
-    },
-    "hp": {
-        "public_wireless_lan": (f"{HP}/shisei/sns/1006152.html", ""),
-        "fire_hydrant": (f"{HP}/1005656/1017656.html", ""),
-        "polling_place": (f"{HP}/shisei/senkyo/1002455.html", ""),
-        # 高齢者施設一覧が同じページにある
-        "care_service": (f"{HP}/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html", "^jigyousyoitirann"),
-        "nursery": (f"{HP}/kosodate/kosodate/hoikujo/1005842.html", ""),
-        "private_kindergarten": (f"{HP}/shisetsu/gakko/1005665.html", ""),
-        "childcare_support": (f"{HP}/kosodate/kosodate/shien/1001133.html", ""),
-        # 毎月の児童・生徒数のファイルが同じページに並ぶ
-        "school": (f"{HP}/1005656/1012715.html", "schoollist"),
-        "bicycle_parking": (f"{HP}/kurashi/kotsu/jitensha/1001481.html", ""),
-        "parking": (f"{HP}/kurashi/kotsu/1017010/1001469.html", ""),
-        # オープンデータのニーズ調査のファイルが同じページにある
-        "open_data_list": (f"{HP}/opendata/1000081/1000082.html", "open_data_list"),
-    },
+SOURCES: dict[str, tuple[str, str]] = {
+    "public_wireless_lan": (f"{HP}/shisei/sns/1006152.html", ""),
+    "fire_hydrant": (f"{HP}/1005656/1017656.html", ""),
+    "polling_place": (f"{HP}/shisei/senkyo/1002455.html", ""),
+    # 高齢者施設一覧が同じページにある
+    "care_service": (f"{HP}/kenko_iryo_fukushi/hoken/kaigohoken/1001267.html", "^jigyousyoitirann"),
+    "nursery": (f"{HP}/kosodate/kosodate/hoikujo/1005842.html", ""),
+    "private_kindergarten": (f"{HP}/shisetsu/gakko/1005665.html", ""),
+    "childcare_support": (f"{HP}/kosodate/kosodate/shien/1001133.html", ""),
+    # 毎月の児童・生徒数のファイルが同じページに並ぶ
+    "school": (f"{HP}/1005656/1012715.html", "schoollist"),
+    "bicycle_parking": (f"{HP}/kurashi/kotsu/jitensha/1001481.html", ""),
+    "parking": (f"{HP}/kurashi/kotsu/1017010/1001469.html", ""),
+    # オープンデータのニーズ調査のファイルが同じページにある
+    "open_data_list": (f"{HP}/opendata/1000081/1000082.html", "open_data_list"),
 }
 
 
-def resources(source: str, key: str, fmt: str) -> list[Resource]:
-    where, pattern = SOURCES[source][key]
-    return page_resources(where, fmt, pattern) if source == "hp" else package_resources(where, fmt)
+
+def resources(key: str, fmt: str) -> list[Resource]:
+    where, pattern = SOURCES[key]
+    return page_resources(where, fmt, pattern)
+
 
 # 消防水利の CSV は防火水槽と消火栓の 2 本
 FIRE_HYDRANT_CSVS = 2
@@ -72,17 +58,17 @@ POLLING_PLACE_HEADER = ["№", "投票区番号", "投票区", "投票所", "投
 MIN_POLLING_PLACE_SHEETS = 6
 
 
-def download_public_wireless_lan(source: str, dest: str) -> Path:
+def download_public_wireless_lan(dest: str) -> Path:
     # 時点の違う CSV が並ぶと同じアクセスポイントが二重に入るので、1 件のときだけ取る
-    return download_csv(source, "public_wireless_lan", dest)
+    return download_csv("public_wireless_lan", dest)
 
 
-def download_fire_hydrant(source: str, dest: str) -> list[Path]:
+def download_fire_hydrant(dest: str) -> list[Path]:
     # 防火水槽と消火栓が別の CSV で載っている。種別は各 CSV の列が持つ。
     # 時点の違う CSV が足されると、raw は glob で読むので同じ水利が二重に入る。
     # 支援系水利番号は元から重複があり一意性のテストで拾えないので、本数で止める
     _clear_csv(Path(dest))
-    found = resources(source, "fire_hydrant", "CSV")
+    found = resources("fire_hydrant", "CSV")
     if len(found) != FIRE_HYDRANT_CSVS:
         raise SystemExit(
             f"fire_hydrant: CSV が {len(found)} 件ある ({FIRE_HYDRANT_CSVS} 件のはず)。上流の構成が変わった"
@@ -90,21 +76,13 @@ def download_fire_hydrant(source: str, dest: str) -> list[Path]:
     return download(found, Path(dest), normalize_encoding=True)
 
 
-def download_polling_place(source: str, dest: str, out: str) -> Path:
+def download_polling_place(dest: str, out: str) -> Path:
     """投票所一覧の XLSX を取得し、地区ごとの表を縦につないだ CSV を `out` に書く。
 
     1 列目には地区を入れる。合計行などの選別は dbt 側でする。
-    CKAN のブックは地区ごとにシートが分かれ、HP のブックは 1 枚のシートに地区名の行と表が繰り返し並ぶ。
+    HP のブックは 1 枚のシートに地区名の行と表が繰り返し並ぶ。
     """
-    if source == "hp":
-        return _polling_place_sections(dest, out)
-    return download_xlsx(
-        source, "polling_place", dest, out,
-        layouts=[[POLLING_PLACE_HEADER]],
-        columns=POLLING_PLACE_HEADER,
-        min_sheets=MIN_POLLING_PLACE_SHEETS,
-        sheet_column="地区",
-    )
+    return _polling_place_sections(dest, out)
 
 
 CARE_SERVICE_HEADER = [
@@ -155,7 +133,7 @@ PARKING_HEADER = ["TX駅", "No", "駐輪場名称", "所在地", "駐車区分",
 
 def _polling_place_sections(dest: str, out: str) -> Path:
     """HP の投票所一覧を読む。地区名だけの行（「筑波地区」）のあとに見出しの行と投票所の行が続く"""
-    found = resources("hp", "polling_place", "XLSX")
+    found = resources("polling_place", "XLSX")
     if len(found) != 1:
         raise SystemExit(f"hp polling_place: XLSX が {len(found)} 件ある (1 件のはず)。上流の構成が変わった")
     (xlsx,) = download(found, Path(dest) / "polling_place")
@@ -193,46 +171,44 @@ def _polling_place_sections(dest: str, out: str) -> Path:
     return path
 
 
-def download_care_service(source: str, dest: str, out: str) -> Path:
-    return download_xlsx(source, "care_service", dest, out, layouts=[[CARE_SERVICE_HEADER]], columns=CARE_SERVICE_HEADER)
+def download_care_service(dest: str, out: str) -> Path:
+    return download_xlsx("care_service", dest, out, layouts=[[CARE_SERVICE_HEADER]], columns=CARE_SERVICE_HEADER)
 
 
-def download_preschool(source: str, dest: str) -> list[Path]:
+def download_preschool(dest: str) -> list[Path]:
     """子育て施設は 4 つのデータセットに分かれて載っている。種類ごとに 1 本ずつ CSV にする。"""
     root = Path(dest)
     return [
-        download_xlsx(source, "nursery", str(root / "xlsx"), str(root / "nursery.csv"),
+        download_xlsx("nursery", str(root / "xlsx"), str(root / "nursery.csv"),
                       layouts=[[NURSERY_HEADER]], columns=NURSERY_HEADER),
-        download_xlsx(source, "private_kindergarten", str(root / "xlsx"), str(root / "private_kindergarten.csv"),
+        download_xlsx("private_kindergarten", str(root / "xlsx"), str(root / "private_kindergarten.csv"),
                       layouts=[[PRIVATE_KINDERGARTEN_HEADER]], columns=PRIVATE_KINDERGARTEN_HEADER),
-        download_xlsx(source, "childcare_support", str(root / "xlsx"), str(root / "childcare_support.csv"),
+        download_xlsx("childcare_support", str(root / "xlsx"), str(root / "childcare_support.csv"),
                       layouts=[[CHILDCARE_SUPPORT_HEADER]], columns=CHILDCARE_SUPPORT_HEADER),
-    ] + ([download_csv(source, "public_kindergarten", str(root / "public_kindergarten"))] if source == "ckan" else [])
+    ]
 
 
-def download_educational_institution(source: str, dest: str, out: str) -> Path:
-    return download_xlsx(
-        source, "school", dest, out,
+def download_educational_institution(dest: str, out: str) -> Path:
+    return download_xlsx("school", dest, out,
         layouts=[[h] for h in SCHOOL_HEADERS],
         columns=SCHOOL_HEADERS[0],
         min_sheets=SCHOOL_SHEETS,
     )
 
 
-def download_bicycle_parking(source: str, dest: str, out: str) -> Path:
-    return download_xlsx(
-        source, "bicycle_parking", dest, out, layouts=[BICYCLE_PARKING_LAYOUT], columns=BICYCLE_PARKING_COLUMNS
+def download_bicycle_parking(dest: str, out: str) -> Path:
+    return download_xlsx("bicycle_parking", dest, out, layouts=[BICYCLE_PARKING_LAYOUT], columns=BICYCLE_PARKING_COLUMNS
     )
 
 
-def download_parking(source: str, dest: str, out: str) -> Path:
+def download_parking(dest: str, out: str) -> Path:
     # HP のブックは備考の列に見出しが無い
     layouts = [[PARKING_HEADER], [PARKING_HEADER[:-1] + [""]]]
-    return download_xlsx(source, "parking", dest, out, layouts=layouts, columns=PARKING_HEADER)
+    return download_xlsx("parking", dest, out, layouts=layouts, columns=PARKING_HEADER)
 
 
-def download_open_data_list(source: str, dest: str) -> Path:
-    return download_csv(source, "open_data_list", dest)
+def download_open_data_list(dest: str) -> Path:
+    return download_csv("open_data_list", dest)
 
 
 def _clear_csv(dest: Path) -> None:
@@ -241,18 +217,17 @@ def _clear_csv(dest: Path) -> None:
         path.unlink()
 
 
-def download_csv(source: str, key: str, dest: str) -> Path:
+def download_csv(key: str, dest: str) -> Path:
     """CSV が 1 本だけ載っている一覧を取得し、UTF-8 に揃えて `dest` に置く。"""
     _clear_csv(Path(dest))
-    found = resources(source, key, "CSV")
+    found = resources(key, "CSV")
     if len(found) != 1:
-        raise SystemExit(f"{source} {key}: CSV が {len(found)} 件ある (1 件のはず)。上流の構成が変わった")
+        raise SystemExit(f"{key}: CSV が {len(found)} 件ある (1 件のはず)。上流の構成が変わった")
     (path,) = download(found, Path(dest), normalize_encoding=True)
     return path
 
 
 def download_xlsx(
-    source: str,
     key: str,
     dest: str,
     out: str,
@@ -272,8 +247,8 @@ def download_xlsx(
     XLSX は `dest` の下の一覧ごとのディレクトリに置く。別のデータセットに同じ名前の XLSX があると、
     source_file の記録で取り違える。
     """
-    label = f"{source} {key}"
-    found = resources(source, key, "XLSX")
+    label = key
+    found = resources(key, "XLSX")
     if len(found) != 1:
         raise SystemExit(f"{label}: XLSX が {len(found)} 件ある (1 件のはず)。上流の構成が変わった")
     # 同じ名前のファイルが別の一覧にあっても取り違えないよう、一覧ごとのディレクトリに置く
@@ -322,7 +297,7 @@ def download_xlsx(
 
 # 見出しの上に置かれうる表題の行の数（空の行は数えない）
 TITLE_ROWS = 2
-# HP と CKAN で見出しの言葉だけが違う列。HP の見出しを CKAN の見出しに読み替える
+# 見出しの言葉が一覧ごとに違う列。見出しを `columns` の言葉に読み替える
 HEADER_ALIASES = {"対象年齢": "対象児"}
 # HP のブックが先頭に足している通し番号の列。読み飛ばす
 ROW_NUMBER_HEADERS = {"No", "No.", "№"}

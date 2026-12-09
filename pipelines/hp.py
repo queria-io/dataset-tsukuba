@@ -12,7 +12,7 @@ import logging
 import re
 from urllib.parse import urljoin
 
-from pipelines.ckan import Resource, _get
+from pipelines.fetch import Resource, _get
 
 logger = logging.getLogger("pipelines.hp")
 

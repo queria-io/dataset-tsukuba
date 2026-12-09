@@ -7,11 +7,11 @@ description:
   ja: |-
     つくば市が公開しているオープンデータです。地区別・性別・年齢階級別の人口と、指定緊急避難場所・消防水利・投票所・介護保険事業所・子育て施設・市立学校・駐輪場などの一覧を収録しています。
 
-    出典：つくば市公式ウェブサイトのオープンデータ（つくば市）。ckan スキーマはつくば市オープンデータカタログ（つくば市）。Queria が加工したものです。
+    出典：つくば市公式ウェブサイトのオープンデータ（つくば市）。Queria が加工したものです。
   en: |-
     Open data published by Tsukuba City. It holds population by district, sex and age group, and lists of designated emergency evacuation sites, firefighting water sources, polling places, long-term care insurance providers, child-care facilities, municipal schools and bicycle parking lots.
 
-    Source: Open data on the Tsukuba City official website (Tsukuba City). The ckan schema is from the Tsukuba City Open Data Catalog (Tsukuba City). Processed by Queria.
+    Source: Open data on the Tsukuba City official website (Tsukuba City). Processed by Queria.
 image: cover.png
 topics:
   - オープンデータ
@@ -44,13 +44,11 @@ temporal_coverage: {start: "2003-04-01", end: null}
 spatial_coverage: [JP]
 update_frequency: irregular
 schemas:
-  - name: main
-    title: メイン
+  - name: city
+    title: 市の HP のオープンデータ
+    description: 市の HP から取ったテーブル（英語の列名）。人口・施設の一覧・オープンデータの一覧と、取得したファイルの一覧（source_files）
   - name: ods
     title: 自治体標準オープンデータセット
     description: デジタル庁のデータセット定義書どおりの列名・並び・書き方で並べたテーブル。CSV や Excel でダウンロードすれば、そのまま標準形式のファイルとして使える
-  - name: ckan
-    title: CKAN のアーカイブ
-    description: つくば市オープンデータカタログ（CKAN）から取った表です。CKAN は年 1 回ほどしか更新されないので、最新は市の HP から取った main と ods を見てください
 
 synonyms: [つくば市, 地区別人口, 避難場所, Wi-Fi, 消火栓, 防火水槽, 投票所]
