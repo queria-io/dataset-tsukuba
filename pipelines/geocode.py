@@ -29,7 +29,7 @@ SCHEMA = pa.schema(
         ("address", pa.string()),
         ("latitude", pa.float64()),
         ("longitude", pa.float64()),
-        ("lg_code", pa.string()),
+        ("local_government_code", pa.string()),
         ("match_level", pa.string()),
         ("coordinates_level", pa.string()),
     ]
@@ -50,9 +50,9 @@ def batch(addresses: list[str], key: str) -> list[dict]:
         rows.append(
             {
                 "address": item["address"],
-                "latitude": best.get("lat"),
-                "longitude": best.get("lng"),
-                "lg_code": best.get("lg_code"),
+                "latitude": best.get("latitude"),
+                "longitude": best.get("longitude"),
+                "local_government_code": best.get("local_government_code"),
                 "match_level": best.get("match_level"),
                 "coordinates_level": best.get("coordinates_level"),
             }

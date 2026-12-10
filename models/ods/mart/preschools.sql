@@ -57,7 +57,7 @@ SELECT
     CAST(NULL AS VARCHAR)                              AS "飲食可否",
     CAST(NULL AS VARCHAR)                              AS "ベビーカー貸出",
     CAST(NULL AS VARCHAR)                              AS "ベビーカー利用",
-    website_url                                                AS \"URL\",
+    website_url                                                AS "URL",
     CAST(NULL AS VARCHAR)                              AS "画像",
     CAST(NULL AS VARCHAR)                              AS "画像_ライセンス",
     notes                                              AS "備考"

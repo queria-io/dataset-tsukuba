@@ -30,7 +30,7 @@ SELECT
     CAST(NULL AS VARCHAR)                             AS "郵便番号",
     ssid                                              AS "SSID",
     coverage_area                                     AS "提供エリア",
-    website_url                                               AS \"URL\",
+    website_url                                               AS "URL",
     notes                                             AS "備考"
 FROM {{ ref('mart_tsukuba_public_wireless_lans') }}
 ORDER BY TRY_CAST(facility_id AS INTEGER)
