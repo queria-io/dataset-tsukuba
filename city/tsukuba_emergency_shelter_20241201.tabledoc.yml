@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: つくば市指定緊急避難場所（2024 年 12 月時点）の元になる seed。公開しない。
+hidden: true
