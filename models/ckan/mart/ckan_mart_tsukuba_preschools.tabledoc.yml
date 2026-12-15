@@ -65,7 +65,7 @@ columns:
     title: 団体名
   - name: legal_entity_number
     title: 法人番号
-    entity: corporate_number
+    entity: legal_entity
   - name: authorized_date
     title: 認可等年月日
   - name: age_range
