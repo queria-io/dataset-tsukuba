@@ -15,7 +15,7 @@ from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
-from pipelines import source_file
+from pipelines import catalog, source_file
 from pipelines.ods import (
     download_bicycle_parking,
     download_care_service,
@@ -57,6 +57,10 @@ def main():
         download_bicycle_parking(source, f"{root}/xlsx", f"{root}/bicycle_parking.csv")
         download_parking(source, f"{root}/xlsx", f"{root}/parking.csv")
         download_open_data_list(source, f"{root}/open_data_list")
+
+        if source == "hp":
+            logger.info("2/3: catalog (オープンデータ一覧の全ページと全ファイル)")
+            catalog.crawl(f"{root}/catalog")
 
         # 取得したファイルの一覧。city の source_files になり、各行の source_sha256 が指す
         source_file.write(Path(root) / "source_file.parquet")

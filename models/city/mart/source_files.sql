@@ -8,4 +8,6 @@ FROM {{ ref('stg_tsukuba_source_file') }}
 {% if is_incremental() %}
 WHERE sha256 NOT IN (SELECT sha256 FROM {{ this }})
 {% endif %}
+{# 同じ中身のファイルが別の URL にも置かれていることがある。最初の URL の行だけ残す #}
+QUALIFY row_number() OVER (PARTITION BY sha256 ORDER BY source_url) = 1
 ORDER BY source_url
