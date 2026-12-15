@@ -20,7 +20,7 @@ columns:
     title: ファイルの URL
   - name: link_text
     title: リンクの文字
-    description: ページのリンクの文字（例「表題 (Excelファイル: 19.2KB)」）
+    description: "ページのリンクの文字（例「表題 (Excelファイル: 19.2KB)」）"
   - name: file_format
     title: 形式
     description: ファイルの URL の拡張子（小文字）
