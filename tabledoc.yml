@@ -46,7 +46,7 @@ update_frequency: irregular
 schemas:
   - name: city
     title: 市の HP のオープンデータ
-    description: 市の HP から取ったテーブル（英語の列名）。人口・施設の一覧・オープンデータの一覧と、取得したファイルの一覧（source_files）
+    description: 市の HP から取ったテーブル（英語の列名）。人口・施設の一覧・オープンデータの一覧と、一覧の全ページ（open_data_pages）・全ファイル（open_data_files）、取得したファイルの一覧（source_files）
   - name: ods
     title: 自治体標準オープンデータセット
     description: デジタル庁のデータセット定義書どおりの列名・並び・書き方で並べたテーブル。CSV や Excel でダウンロードすれば、そのまま標準形式のファイルとして使える

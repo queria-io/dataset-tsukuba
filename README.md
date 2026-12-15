@@ -26,6 +26,8 @@ ORDER BY population DESC;
 
 取得したファイルは `city.source_files` に 1 ファイル 1 行で並べ（URL・掲載ページ・SHA-256・ETag・Last-Modified・取得日時）、過去に取得したファイルの行も消さずに残します。`city` の各表の行は元のファイルを `source_sha256` で指します。`source_files` だけは毎回作り直さず、新しく取得したファイルの行を足す差分更新です（市が前のファイルを消すため、過去の一覧は取り直せません）。市の HP は更新のたびにファイルを差し替えて前のファイルを消すので、取得したファイルそのものも `https://data.queria.io/datasets/queria/tsukuba/assets/<sha256>` に残しています。
 
+オープンデータ一覧の全ページと、そこに置かれた全ファイル（PDF・画像も含む）も、ビルドのたびに辿って取得します。一覧の行と掲載ページが開けたかは `city.open_data_pages`、ページとファイルの組は `city.open_data_files` にあり、取得したファイルは `source_files` と同じく保管しています。
+
 上流は CP932 と UTF-8 が混在しています。読み手が単一の encoding を指定できるよう、取得の時点で UTF-8 に揃えています。
 
 ライセンス: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
